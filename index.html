@@ -1,0 +1,1391 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ael | Full-Stack Developer</title>
+  <meta name="description" content="Portofolio Alhady Fakhri Algayansyah (Ael · fkhri96), Full-Stack Developer dari Boyolali: back-end Laravel, frontend HTML/CSS/JavaScript/React, dan game developer Roblox." />
+  <meta name="theme-color" content="#07040d" />
+  <!-- Pasang tema sebelum CSS dirender (biar tidak kedip). Urutan: pilihan tersimpan, lalu setelan sistem. -->
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'light' ? '#fff5f3' : '#07040d');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=20261226t" />
+</head>
+<body class="is-loading">
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <!-- ============ PRELOADER: kata berganti + hitungan 000-100 ============ -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="pre__top"><span>Ael · Portfolio</span><span>Boyolali, ID</span></div>
+    <p class="pre__word" id="preWord"></p>
+    <div class="pre__bottom">
+      <p class="pre__log"><span>Loading interactive experience</span><small id="preLog">booting server…</small></p>
+      <b class="pre__count" id="preNum">000</b>
+    </div>
+    <div class="pre__bar"><span id="preBar"></span></div>
+  </div>
+
+  <!-- Latar asap interaktif (WebGL). Kalau WebGL tidak ada, gradien CSS di .smoke-fallback yang tampil -->
+  <canvas class="smoke" id="smoke" aria-hidden="true"></canvas>
+  <div class="smoke-fallback" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ============ NAVBAR (desktop: pil di tengah atas, HP: dock di bawah) ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#home" class="nav__logo" aria-label="Ael, ke atas">
+        <span class="nav__mark"><img class="tm-dark" src="assets/foto-asli-ungu.jpg" alt="" width="34" height="34" decoding="async" draggable="false" /><img class="tm-light" src="assets/foto-asli.jpg" alt="" width="34" height="34" decoding="async" draggable="false" /></span><span class="nav__name">Ael</span>
+      </a>
+      <nav class="nav__menu" id="navMenu" aria-label="Navigasi utama">
+        <span class="nav__bubble" id="navBubble" aria-hidden="true"><i></i></span>
+        <a href="#home" class="nav__link active" aria-current="location">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.7V20h13V9.7"/><path d="M10 20v-5.5h4V20"/></svg><span>Home</span>
+        </a>
+        <a href="#projects" class="nav__link">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 9.5h17M7 7.25h.01M10 7.25h.01"/></svg><span>Work</span>
+        </a>
+        <a href="#skills" class="nav__link">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg><span>Stack</span>
+        </a>
+        <a href="#services" class="nav__link">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3.5 12.5h17"/></svg><span>Layanan</span>
+        </a>
+        <a href="#about" class="nav__link">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.5-3.7 3.3-5.8 7.2-5.8s6.7 2.1 7.2 5.8"/></svg><span>About</span>
+        </a>
+        <a href="#certs" class="nav__link">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.6 13.4 7.5 21l4.5-2.6 4.5 2.6-1.1-7.6"/></svg><span>Sertifikat</span>
+        </a>
+        <a href="#contact" class="nav__link">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m3.5 7.5 8.5 6 8.5-6"/></svg><span>Contact</span>
+        </a>
+      </nav>
+      <div class="nav__actions">
+        <button type="button" class="theme-btn" id="themeBtn" aria-label="Ganti ke mode terang" title="Ganti tema">
+          <svg class="theme-btn__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.4 8.4 0 0 1 9.4 4a8.4 8.4 0 1 0 10.6 10.6Z"/></svg>
+          <svg class="theme-btn__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        </button>
+        <a href="#contact" class="nav__gh">Say hi <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <canvas class="glyphs" id="glyphs" aria-hidden="true"></canvas>
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <p class="eyebrow reveal"><span class="pulse-dot"></span>Portfolio ’26 · @fkhri96 · Available for freelance</p>
+          <h1 class="hero__title reveal">Hi, I’m <span class="accent">Ael.</span></h1>
+          <p class="hero__role reveal">A <span class="role-swap" id="roleSwap" aria-live="off"><span>Full-Stack Developer</span></span> based in Boyolali, ID.</p>
+          <p class="hero__desc reveal">
+            Saya <strong>Alhady Fakhri Algayansyah</strong>, biasa dipanggil <strong>Ael</strong>, mahasiswa Teknik Informatika Universitas Boyolali. Saya membangun web dari belakang sampai depan:
+            database dan REST API dengan Laravel, tampilan dengan HTML, CSS, JavaScript, dan React, plus membuat map dan game di Roblox Studio.
+          </p>
+          <ul class="tags reveal" aria-label="Fokus">
+            <li>Laravel &amp; PHP</li><li>Frontend</li><li>REST API</li><li>Roblox Studio</li>
+          </ul>
+          <div class="hero__cta reveal">
+            <a href="#projects" class="btn btn--primary">Lihat proyek saya</a>
+            <a href="#skills" class="btn btn--ghost">Tech stack</a>
+            <a href="#contact" class="btn btn--ghost">Hubungi saya</a>
+          </div>
+          <div class="hero__links reveal" aria-label="Sosial media">
+            <a href="https://github.com/fkhri96" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+            <a href="https://instagram.com/ryalwaysv2" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a>
+            <a href="https://www.tiktok.com/@ririiahhh" target="_blank" rel="noopener">TikTok <span aria-hidden="true">↗</span></a>
+            <a href="https://t.me/Ririiah" target="_blank" rel="noopener">Telegram <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <!-- Kartu potret: arahkan kursor untuk sketsa pensil (graphite), klik untuk mengunci -->
+        <figure class="pcard reveal" id="pcard">
+          <div class="pcard__head"><span>@fkhri96</span><span>00 — Portrait</span></div>
+          <div class="pcard__photo profile-reveal" id="pcardPhoto" role="button" tabindex="0" aria-pressed="false" aria-label="Foto Alhady Fakhri. Klik untuk mengunci mode sketsa pensil.">
+            <img src="assets/foto-portrait.jpg" alt="" class="profile-reveal__img profile-reveal__img--base" width="720" height="960" fetchpriority="high" draggable="false" />
+          </div>
+          <figcaption class="pcard__foot"><span id="pcardMode">Hover for graphite</span><span id="pcardHint">Click to lock</span></figcaption>
+        </figure>
+      </div>
+      <a href="#projects" class="scroll-cue" aria-label="Gulir ke bagian Work"><span>Scroll</span><i></i></a>
+    </section>
+
+    <!-- garis cahaya pembatas bagian (dianimasikan saat terlihat) -->
+    <div class="beam" aria-hidden="true"><i class="beam__line"></i><span class="beam__chip"><b>01</b>Work</span></div>
+
+    <!-- ============ 01 · WORK ============ -->
+    <!-- Tiap .work = satu proyek. Isi data-demo dengan URL live demo (kosong = "segera hadir"). -->
+    <section class="section" id="projects">
+      <span class="bgword" aria-hidden="true">WORK</span>
+      <div class="container">
+        <header class="section__head reveal">
+          <div>
+            <h2 class="section__title">Project <span class="accent">Pilihan</span></h2>
+          </div>
+          <p class="section__sub">Aplikasi yang saya bangun dari database sampai API. Klik kartu untuk melihat detail, gambar, dan link-nya.</p>
+        </header>
+
+        <div class="filters reveal" role="group" aria-label="Saring proyek" id="workFilter">
+          <button type="button" class="filters__btn is-on" data-f="all" aria-pressed="true">Semua</button>
+          <button type="button" class="filters__btn" data-f="web" aria-pressed="false">Web app</button>
+          <button type="button" class="filters__btn" data-f="si" aria-pressed="false">Sistem informasi</button>
+          <button type="button" class="filters__btn" data-f="ai" aria-pressed="false">AI &amp; eksperimen</button>
+          <button type="button" class="filters__btn" data-f="game" aria-pressed="false">Game</button>
+        </div>
+
+        <div class="works" id="works" role="region" aria-roledescription="carousel" aria-label="Proyek pilihan">
+          <article class="work" data-cat="web" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="work__media project__media">
+              <img class="project__shot" src="assets/projects/aelstr.jpg" alt="Tampilan AelSTR, platform top-up game" width="1896" height="1198" loading="lazy" draggable="false" onerror="this.remove()" />
+            </div>
+            <div class="work__body">
+              <div class="work__meta"><span class="work__kind">01 · Web app · Top-up</span><span class="work__badge">Source</span></div>
+              <h3 class="work__title">AelSTR</h3>
+              <p class="work__desc">Platform top-up game otomatis dengan arsitektur terpisah: backend Laravel menyediakan API, frontend React memanggilnya. Login dengan OTP email dan pembayaran lewat Midtrans.</p>
+              <ul class="chips"><li>Laravel</li><li>REST API</li><li>React</li><li>Midtrans</li><li>MySQL</li></ul>
+              <div class="work__links"><a href="#" class="btn btn--sm btn--primary" data-demo="">Live demo ↗</a><a href="https://github.com/fkhri96" target="_blank" rel="noopener" class="btn btn--sm btn--ghost">Source code</a></div>
+            </div>
+          </article>
+          <article class="work" data-cat="si" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="work__media project__media">
+              <img class="project__shot" src="assets/projects/absensi-kampus.jpg" alt="Tampilan Absensi Kampus dengan pemindaian QR Code" width="1897" height="1198" loading="lazy" draggable="false" onerror="this.remove()" />
+            </div>
+            <div class="work__body">
+              <div class="work__meta"><span class="work__kind">02 · Sistem informasi · Presensi</span><span class="work__badge">Source</span></div>
+              <h3 class="work__title">Absensi Kampus</h3>
+              <p class="work__desc">Sistem presensi perkuliahan dengan dashboard multi-role (Admin, Dosen, Mahasiswa), pemindaian QR Code, dan validasi unggah foto. Rekap kehadiran tersusun otomatis.</p>
+              <ul class="chips"><li>Laravel</li><li>MySQL</li><li>Bootstrap 5</li><li>SweetAlert2</li></ul>
+              <div class="work__links"><a href="#" class="btn btn--sm btn--primary" data-demo="https://absensikampusuby.gt.tc/?i=1">Live demo ↗</a><a href="https://github.com/fkhri96/absensi" target="_blank" rel="noopener" class="btn btn--sm btn--ghost">Source code</a></div>
+            </div>
+          </article>
+          <!-- CEK: deskripsi & teknologi Lapor Desa dan Catatan Guru ditulis dari screenshot-nya, sesuaikan bila berbeda -->
+          <article class="work" data-cat="si" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="work__media project__media">
+              <img class="project__shot" src="assets/projects/lapor_desa.jpg" alt="Tampilan Lapor Desa, website Desa Cepogo" width="1894" height="1198" loading="lazy" draggable="false" onerror="this.remove()" />
+            </div>
+            <div class="work__body">
+              <div class="work__meta"><span class="work__kind">03 · Sistem informasi · Desa</span><span class="work__badge">Source</span></div>
+              <h3 class="work__title">Lapor Desa</h3>
+              <p class="work__desc">Website layanan Desa Cepogo: pengumuman, layanan online, dan pengaduan warga, dengan halaman login untuk perangkat desa yang mengelola isinya.</p>
+              <ul class="chips"><li>Laravel</li><li>MySQL</li><li>Bootstrap</li></ul>
+              <div class="work__links"><a href="#" class="btn btn--sm btn--primary" data-demo="">Live demo ↗</a><a href="https://github.com/fkhri96" target="_blank" rel="noopener" class="btn btn--sm btn--ghost">Source code</a></div>
+            </div>
+          </article>
+          <article class="work" data-cat="web" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="work__media project__media">
+              <img class="project__shot" src="assets/projects/catatanguru.jpg" alt="Tampilan Catatan Guru" width="1894" height="1198" loading="lazy" draggable="false" onerror="this.remove()" />
+            </div>
+            <div class="work__body">
+              <div class="work__meta"><span class="work__kind">04 · Web app · Pendidikan</span><span class="work__badge">Source</span></div>
+              <h3 class="work__title">Catatan Guru</h3>
+              <p class="work__desc">Aplikasi web untuk guru mencatat dan mengelola catatan kegiatan mengajar, dengan akun login sehingga data tiap guru tersimpan rapi di database.</p>
+              <ul class="chips"><li>Laravel</li><li>MySQL</li><li>Bootstrap</li></ul>
+              <div class="work__links"><a href="#" class="btn btn--sm btn--primary" data-demo="">Live demo ↗</a><a href="https://github.com/fkhri96" target="_blank" rel="noopener" class="btn btn--sm btn--ghost">Source code</a></div>
+            </div>
+          </article>
+          <article class="work" data-cat="ai" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="work__media project__media">
+              <img class="project__shot" src="assets/projects/asisten-belajar-ai.jpg" alt="Halaman depan Ael, Asisten Belajar AI: Materi panjang, ambil intinya saja" width="1600" height="853" loading="lazy" draggable="false" onerror="this.remove()" />
+              <span class="work__count" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>6 gambar</span>
+              <div class="mock mock--ai" aria-hidden="true">
+                <div class="mock__bar"><i></i><i></i><i></i><span>asisten-belajar.ai</span></div>
+                <div class="mock__body">
+                  <div class="mk-chat mk-chat--u">Ringkas artikel ini dong</div>
+                  <div class="mk-chat mk-chat--a"><b>✦ Ael</b> Poin penting: faktor penyebab perundungan (hlm. 5)…</div>
+                  <div class="mk-quiz"><span>A</span><span class="on">B</span><span>C</span><span>D</span></div>
+                </div>
+              </div>
+            </div>
+            <ul class="work__shots" hidden>
+              <li data-src="assets/projects/asisten-belajar-ai/landing-gelap.jpg" data-cap="Halaman depan · contoh catatan rapat diringkas jadi Poin Penting"></li>
+              <li data-src="assets/projects/asisten-belajar-ai/landing-terang.jpg" data-cap="Halaman depan · tema terang"></li>
+              <li data-src="assets/projects/asisten-belajar-ai/sorotan.jpg" data-cap="Demo sorotan · bagian penting ditandai, sisanya dilewati"></li>
+              <li data-src="assets/projects/asisten-belajar-ai/masuk.jpg" data-cap="Masuk · email, Google, kode email, atau mode tamu"></li>
+              <li data-src="assets/projects/asisten-belajar-ai/mode-ringkasan.jpg" data-cap="Pilihan mode · Poin Penting, TL;DR, Action Items, Penjelasan Sederhana, Tanya Bebas"></li>
+              <li data-src="assets/projects/asisten-belajar-ai/hasil-ringkasan.jpg" data-cap="Hasil ringkasan PDF 40 ribu karakter, lengkap dengan nomor halaman"></li>
+            </ul>
+            <div class="work__body">
+              <div class="work__meta"><span class="work__kind">05 · Web App · AI</span><span class="work__badge">Source</span></div>
+              <h3 class="work__title">Asisten Belajar AI</h3>
+              <p class="work__desc">Ael meringkas teks, PDF, DOCX, artikel, video YouTube, dan rekaman suara dengan Gemini, lalu bisa ditanyai tentang isinya. Ada empat bentuk ringkasan (Poin Penting, TL;DR Singkat, Action Items, Penjelasan Sederhana) plus Tanya Bebas, dan jawabannya menyertakan nomor halaman sumber. Login lewat email, Google, kode OTP, atau mode tamu, dengan riwayat, koleksi, folder, ekspor PDF, serta tema gelap dan terang.</p>
+              <ul class="chips"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Supabase</li><li>Gemini API</li><li>Tailwind CSS</li></ul>
+              <div class="work__links"><a href="#" class="btn btn--sm btn--primary" data-demo="https://asistenael.vercel.app/">Live demo ↗</a><a href="https://github.com/fkhri96" target="_blank" rel="noopener" class="btn btn--sm btn--ghost">Source code</a></div>
+            </div>
+          </article>
+          <article class="work" data-cat="ai" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="work__media project__media">
+              <img class="project__shot" src="assets/projects/hand-effects.jpg" alt="Tampilan Hand Effects" width="1280" height="800" loading="lazy" draggable="false" onerror="this.remove()" />
+              <div class="mock mock--hand" aria-hidden="true">
+                <div class="mock__bar"><i></i><i></i><i></i><span>hand_effects.py</span></div>
+                <div class="mock__body">
+                  <svg viewBox="0 0 200 120" class="mk-hand">
+                    <g style="stroke: var(--accent)" stroke-width="2" fill="none"><path d="M100 110 L100 70 L80 40 L72 20 M100 70 L95 30 L94 10 M100 70 L110 32 L114 12 M100 70 L122 40 L130 24 M100 110 L70 82 L55 70"/></g>
+                    <g style="fill: var(--accent-3)"><circle cx="100" cy="110" r="4"/><circle cx="100" cy="70" r="4"/><circle cx="80" cy="40" r="3"/><circle cx="72" cy="20" r="3"/><circle cx="95" cy="30" r="3"/><circle cx="94" cy="10" r="3"/><circle cx="110" cy="32" r="3"/><circle cx="114" cy="12" r="3"/><circle cx="122" cy="40" r="3"/><circle cx="130" cy="24" r="3"/><circle cx="70" cy="82" r="3"/><circle cx="55" cy="70" r="3"/></g>
+                  </svg>
+                  <span class="mk-fps">FPS 30 · 21 landmarks</span>
+                </div>
+              </div>
+            </div>
+            <div class="work__body">
+              <div class="work__meta"><span class="work__kind">06 · Eksperimen · Computer vision</span><span class="work__badge">Source</span></div>
+              <h3 class="work__title">Hand Effects</h3>
+              <p class="work__desc">Efek visual interaktif yang mengikuti gerakan jari tangan secara real-time dari kamera.</p>
+              <ul class="chips"><li>Python</li><li>OpenCV</li><li>MediaPipe</li></ul>
+              <div class="work__links"><a href="#" class="btn btn--sm btn--primary" data-demo="">Live demo ↗</a><a href="https://github.com/fkhri96" target="_blank" rel="noopener" class="btn btn--sm btn--ghost">Source code</a></div>
+            </div>
+          </article>
+          <article class="work" data-cat="game" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="work__media project__media">
+              <img class="project__shot" src="assets/projects/kampung-pancing.jpg" alt="Tampilan game Kampung Pancing &amp; Tani di Roblox" width="1280" height="800" loading="lazy" draggable="false" onerror="this.remove()" />
+              <div class="mock mock--game" aria-hidden="true">
+                <div class="mock__bar"><i></i><i></i><i></i><span>Roblox Studio · KampungPancing.rbxl</span></div>
+                <div class="mock__body">
+                  <div class="mk-map">
+                    <span class="mk-lake"><i class="mk-dock"></i><i class="mk-fish"></i></span>
+                    <span class="mk-farm"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                    <span class="mk-hut"></span><span class="mk-tree"></span><span class="mk-tree mk-tree--2"></span>
+                  </div>
+                  <span class="mk-hud">Hari 3 · Cerah · 🐟 +1 Ikan Mas</span>
+                </div>
+              </div>
+            </div>
+            <div class="work__body">
+              <div class="work__meta"><span class="work__kind">07 · Game · Roblox</span><span class="work__badge">Source</span></div>
+              <h3 class="work__title">Kampung Pancing &amp; Tani</h3>
+              <p class="work__desc">Game simulator santai bertema Nusantara di Roblox: memancing, bertani, jual hasil, upgrade alat, dan koleksi ikan serta tanaman. Map, siang-malam, cuaca, quest, dan leaderboard saya bangun dengan Luau dan Rojo.</p>
+              <ul class="chips"><li>Lua (Luau)</li><li>Roblox Studio</li><li>Rojo</li></ul>
+              <div class="work__links"><a href="https://github.com/fkhri96/kampun-pancing-dan-tani-roblox" target="_blank" rel="noopener" class="btn btn--sm btn--ghost">Source code ↗</a></div>
+            </div>
+          </article>
+          <article class="work" data-cat="game" tabindex="0" role="button" aria-haspopup="dialog">
+            <div class="work__media project__media">
+              <img class="project__shot" src="assets/projects/treasure-hunting.jpg?v=2" alt="Ilustrasi map Treasure Hunting: gunung dengan air terjun, sungai berjembatan, Gudang, Bengkel Garo, plaza Captain Finn, dan Area Gali berlapis" width="1600" height="1000" loading="lazy" draggable="false" onerror="this.remove()" />
+              <span class="work__count" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>5 gambar</span>
+            </div>
+            <ul class="work__shots" hidden>
+              <li data-src="assets/projects/treasure-hunting.jpg?v=2" data-cap="Ilustrasi map · Starter Island dari atas"></li>
+              <li data-src="assets/projects/treasure-hunting/air-terjun.jpg" data-cap="In-game · air terjun & jembatan, HUD Excavation Reset, hotbar Beliung"></li>
+              <li data-src="assets/projects/treasure-hunting/plaza-gudang.jpg" data-cap="In-game · plaza tengah: Gudang Supri, papan arah, Captain Finn"></li>
+              <li data-src="assets/projects/treasure-hunting/bengkel-garo.jpg" data-cap="In-game · Bengkel Garo saat fase Site Sealed"></li>
+              <li data-src="assets/projects/treasure-hunting/dialog-supri.jpg" data-cap="In-game · dialog Supri: titip, ambil & upgrade Gudang"></li>
+            </ul>
+            <div class="work__body">
+              <div class="work__meta"><span class="work__kind">08 · Game · Roblox · Kolaborasi</span><span class="work__badge">Kolaborasi</span></div>
+              <h3 class="work__title">Treasure Hunting</h3>
+              <p class="work__desc">Game Roblox kolaborasi bersama Nobecuy: berburu harta karun dengan menggali Area Gali berbasis blok, dari Soft Sand sampai Rare Mineral. Dunianya punya gunung dengan air terjun, sungai berjembatan, Gudang milik Supri untuk menitipkan material (Peti Kayu 100 kg), Bengkel Garo, Captain Finn sebagai pemandu tutorial, pelabuhan, jam siang-malam dan cuaca, serta Excavation Reset yang menyegel lalu memulihkan area gali. Saya ikut membangun map-nya.</p>
+              <ul class="chips"><li>Roblox Studio</li><li>Lua (Luau)</li><li>Map design</li><li>NPC &amp; quest</li><li>Multiplayer</li></ul>
+              <div class="work__links"><a href="https://github.com/Nobecuy/MapRoblok" target="_blank" rel="noopener" class="btn btn--sm btn--ghost">Source code ↗</a></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="cf__ctl reveal">
+          <button type="button" class="cf__btn" id="workPrev" aria-label="Proyek sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+          <div class="cf__dots" id="workDots"></div>
+          <span class="cf__count" id="workCount" aria-live="polite">01 / 08</span>
+          <button type="button" class="cf__btn" id="workNext" aria-label="Proyek berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+        <p class="cf__hint">Geser atau klik kartu samping · klik kartu tengah untuk detail</p>
+
+        <div class="center reveal works__more"><a href="https://github.com/fkhri96?tab=repositories" target="_blank" rel="noopener" class="btn btn--ghost">Lihat semua repositori ↗</a></div>
+      </div>
+    </section>
+
+    <div class="beam" aria-hidden="true"><i class="beam__line"></i><span class="beam__chip"><b>02</b>Stack</span></div>
+
+    <!-- ============ 02 · STACK ============ -->
+    <section class="section" id="skills">
+      <span class="bgword" aria-hidden="true">STACK</span>
+
+      <!-- Baris logo berjalan: arahkan kursor untuk melihat warnanya -->
+      <div class="logos reveal" aria-hidden="true">
+        <div class="logos__track" id="logosTrack"></div>
+      </div>
+
+      <div class="container">
+        <header class="section__head reveal">
+          <div>
+            <h2 class="section__title">Tech <span class="accent">Stack</span></h2>
+          </div>
+          <p class="section__sub">Teknologi yang saya pakai sehari-hari, ditumpuk seperti kartu. Di bawahnya: gambaran sistem yang biasa saya bangun.</p>
+        </header>
+
+        <!-- Tumpukan kartu teknologi: klik / seret kartu teratas, kartunya terbang lalu pindah ke belakang.
+             Kartu teknologi: logo asli (devicon via jsDelivr). Kalau logo gagal dimuat, huruf di data-txt yang tampil.
+             data-match = kata di chip proyek yang memakai teknologi ini (pisahkan dengan |, * = semua proyek). -->
+        <div class="tstack">
+          <div class="tstack__info reveal">
+            <p class="certs__count" aria-hidden="true"><b id="techNum">01</b><span id="techTot">/ 20</span></p>
+            <p class="tstack__now" id="techNow" aria-hidden="true">PHP</p>
+            <p class="certs__desc">Klik atau seret kartu teratas: kartunya terbang lalu pindah ke belakang tumpukan. Tombol <b>Lihat proyek</b> membuka proyek yang memakainya.</p>
+            <div class="filters" role="group" aria-label="Saring teknologi" id="techFilter">
+          <button type="button" class="filters__btn is-on" data-f="all" aria-pressed="true">Semua</button>
+          <button type="button" class="filters__btn" data-f="be" aria-pressed="false">Back-End</button>
+          <button type="button" class="filters__btn" data-f="int" aria-pressed="false">Integrasi</button>
+          <button type="button" class="filters__btn" data-f="fe" aria-pressed="false">Frontend</button>
+          <button type="button" class="filters__btn" data-f="tool" aria-pressed="false">Tools</button>
+          <button type="button" class="filters__btn" data-f="game" aria-pressed="false">Game</button>
+        </div>
+          </div>
+          <div class="deckwrap reveal">
+            <div class="deck deck--tech" id="tcards" tabindex="0" role="group" aria-roledescription="tumpukan kartu" aria-label="Teknologi yang saya pakai" data-label="Teknologi" data-num="#techNum" data-total="#techTot">
+          <article class="tcard" data-cat="be" data-match="Laravel" style="--c:#8892BF" data-use="Bahasa utama sisi server di hampir semua proyek saya.">
+            <span class="tcard__top"><span class="tcard__ico" data-txt="php"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/php/php-original.svg" alt="" width="28" height="28" loading="lazy" draggable="false" /></span><span class="tcard__go" aria-hidden="true">↗</span></span>
+            <span class="tcard__cat">Back-End · Bahasa utama</span><span class="tcard__name">PHP</span>
+            <span class="tcard__use">Bahasa utama sisi server di hampir semua proyek saya.</span>
+            <span class="tcard__foot"><span class="tcard__n"></span><button type="button" class="tcard__more">Lihat proyek <span aria-hidden="true">↗</span></button></span>
+          </article>
+          <article class="tcard" data-cat="be" data-match="Laravel" style="--c:#FF2D20" data-use="Framework utama: routing, Eloquent, auth, Blade, dan REST API (Laravel 10/12).">
+            <span class="tcard__top"><span class="tcard__ico" data-txt="L"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/laravel/laravel-original.svg" alt="" width="28" height="28" loading="lazy" draggable="false" /></span><span class="tcard__go" aria-hidden="true">↗</span></span>
+            <span class="tcard__cat">Back-End · Framework</span><span class="tcard__name">Laravel</span>
+            <span class="tcard__use">Framework utama: routing, Eloquent, auth, Blade, dan REST API (Laravel 10/12).</span>
+            <span class="tcard__foot"><span class="tcard__n"></span><button type="button" class="tcard__more">Lihat proyek <span aria-hidden="true">↗</span></button></span>
+          </article>
+          <article class="tcard" data-cat="be" data-match="CodeIgniter" style="--c:#EE4323" data-use="Framework PHP ringan yang saya pelajari lewat aplikasi keuangan berbasis CodeIgniter." data-empty="Belum ada proyek di portofolio ini yang memakainya. Saya mempelajarinya lewat repositori Aplikasi-Keuangan-CI di GitHub.">
+            <span class="tcard__top"><span class="tcard__ico" data-txt="CI"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/codeigniter/codeigniter-plain.svg" alt="" width="28" height="28" loading="lazy" draggable="false" /></span><span class="tcard__go" aria-hidden="true">↗</span></span>
+            <span class="tcard__cat">Back-End · Framework</span><span class="tcard__name">CodeIgniter</span>
+            <span class="tcard__use">Framework PHP ringan yang saya pelajari lewat aplikasi keuangan berbasis CodeIgniter.</span>
+            <span class="tcard__foot"><span class="tcard__n"></span><button type="button" class="tcard__more">Lihat proyek <span aria-hidden="true">↗</span></button></span>
+          </article>
+          <article class="tcard" data-cat="be" data-match="MySQL" style="--c:#4479A1" data-use="Database relasional untuk AelSTR, Absensi Kampus, dan sistem lainnya.">
+            <span class="tcard__top"><span class="tcard__ico" data-txt="SQL"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" alt="" width="28" height="28" loading="lazy" draggable="false" /></span><span class="tcard__go" aria-hidden="true">↗</span></span>
+            <span class="tcard__cat">Back-End · Database</span><span class="tcard__name">MySQL</span>
+            <span class="tcard__use">Database relasional untuk AelSTR, Absensi Kampus, dan sistem lainnya.</span>
+            <span class="tcard__foot"><span class="tcard__n"></span><button type="button" class="tcard__more">Lihat proyek <span aria-hidden="true">↗</span></button></span>
+          </article>
+          <article class="tcard" data-cat="be" data-match="REST API|Next.js" style="--c:#6BA539" data-use="Endpoint JSON yang dipakai frontend React dan aplikasi lain.">
+            <span class="tcard__top"><span class="tcard__ico" data-txt="{ }"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/openapi/openapi-original.svg" alt="" width="28" height="28" loading="lazy" draggable="false" /></span><span class="tcard__go" aria-hidden="true">↗</span></span>
+            <span class="tcard__cat">Back-End · Arsitektur</span><span class="tcard__name">REST API</span>
+            <span class="tcard__use">Endpoint JSON yang dipakai frontend React dan aplikasi lain.</span>
+            <span class="tcard__foot"><span class="tcard__n"></span><button type="button" class="tcard__more">Lihat proyek <span aria-hidden="true">↗</span></button></span>
+          </article>
+          <article class="tcard" data-cat="be" data-match="" style="--c:#5FA04E" data-use="Runtime bot WhatsApp (Baileys) dan skrip otomatisasi." data-empty="Belum ada proyek di portofolio ini yang memakainya. Saya pakai untuk bot WhatsApp dan skrip otomatisasi pribadi.">
+            <span class="tcard__top"><span class="tcard__ico" data-txt="N"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" alt="" width="28" height="28" loading="lazy" draggable="false" /></span><span class="tcard__go" aria-hidden="true">↗</span></span>
+            <span class="tcard__cat">Back-End · Bot &amp; skrip</span><span class="tcard__name">Node.js</span>
+            <span class="tcard__use">Runtime bot WhatsApp (Baileys) dan skrip otomatisasi.</span>
+            <span class="tcard__foot"><span class="tcard__n"></span><button type="button" class="tcard__more">Lihat proyek <span aria-hidden="true">↗</span></button></span>
+          </article>
+          <article class="tcard" data-cat="int" data-match="Midtrans" style="--c:#2f8fff" data-use="Payment gateway untuk pembayaran otomatis di platform top-up AelSTR.">
+            <span class="tcard__top"><span class="tcard__ico" data-txt="M"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="#2f8fff" opacity=".18" stroke="#2f8fff" stroke-width="1.6"/><path d="M2.5 9.5h19" stroke="#2f8fff" stroke-width="2.2"/><path d="M6 15h4" stroke="#2f8fff" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="tcard__go" aria-hidden="true">↗</span></span>
+            <span class="tcard__cat">Integrasi · Payment</span><span class="tcard__name">Midtrans</span>
+            <span class="tcard__use">Payment gateway untuk pembayaran otomatis di platform top-up AelSTR.</span>
+            <span class="tcard__foot"><span class="tcard__n"></span><button type="button" class="tcard__more">Lihat proyek <span aria-hidden="true">↗</span></button></span>
+          </article>
+          <article class="tcard" data-cat="int" data-match="Gemini API|OpenAI" style="--c:#a78bfa" data-use="AI API untuk meringkas dokumen, artikel, YouTube, dan rekaman suara di Asisten Belajar AI.">
+            <span class="tcard__top"><span class="tcard__ico" data-txt="✦"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="aiG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset=".55" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs><path d="M12 2.5c.6 4.9 4.6 8.9 9.5 9.5-4.9.6-8.9 4.6-9.5 9.5-.6-4.9-4.6-8.9-9.5-9.5 4.9-.6 8.9-4.6 9.5-9.5Z" fill="url(#aiG)"/></svg></span><span class="tcard__go" aria-hidden="true">↗</span></span>
+            <span class="tcard__cat">Integrasi · AI API</span><span class="tcard__name">Gemini / OpenAI</span>
+            <span class="tcard__use">AI API untuk meringkas dokumen, artikel, YouTube, dan rekaman suara di Asisten Belajar AI.</span>
+            <span class="tcard__foot"><span class="tcard__n"></span><button type="button" class="tcard__more">Lihat proyek <span aria-hidden="true">↗</span></button></span>
+          </article>
+          <article class="tcard" data-cat="fe" data-match="React|Next.js|SweetAlert2" style="--c:#F7DF1E" data-use="Logika di browser: fetch API, DOM, dan interaksi seperti di halaman ini.">
+            <span class="tcard__top"><span class="tcard__ico" data-txt="JS"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" width="28" height="28" loading="lazy" draggable="false" /></span><span class="tcard__go" aria-hidden="true">↗</span></span>
+            <span class="tcard__cat">Frontend · Browser</span><span class="tcard__name">JavaScript</span>
+            <span class="tcard__use">Logika di browser: fetch API, DOM, dan interaksi seperti di halaman ini.</span>
+            <span class="tcard__foot"><span class="tcard__n"></span><button type="button" class="tcard__more">Lihat proyek <span aria-hidden="true">↗</span></button></span>
+          </article>
+          <article class="tcard" data-cat="fe" data-match="React" style="--c:#61DAFB" data-use="Frontend terpisah yang memanggil API Laravel (AelSTR).">
+            <span class="tcard__top"><span class="tcard__ico" data-txt="⚛"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="" width="28" height="28" loading="lazy" draggable="false" /></span><span class="tcard__go" aria-hidden="true">↗</span></span>
+            <span class="tcard__cat">Frontend · Frontend</span><span class="tcard__name">React</span>
+            <span class="tcard__use">Frontend terpisah yang memanggil API Laravel (AelSTR).</span>
+            <span class="tcard__foot"><span class="tcard__n"></span><button type="button" class="tcard__more">Lihat proyek <span aria-hidden="true">↗</span></button></span>
+          </article>
+          <article class="tcard" data-cat="fe" data-match="Bootstrap" style="--c:#7952B3" data-use="Komponen dan grid untuk dashboard admin yang cepat dibuat.">
+            <span class="tcard__top"><span class="tcard__ico" data-txt="B"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/bootstrap/bootstrap-original.svg" alt="" width="28" height="28" loading="lazy" draggable="false" /></span><span class="tcard__go" aria-hidden="true">↗</span></span>
+            <span class="tcard__cat">Frontend · UI kit</span><span class="tcard__name">Bootstrap 5</span>
+            <span class="tcard__use">Komponen dan grid untuk dashboard admin yang cepat dibuat.</span>
+            <span class="tcard__foot"><span class="tcard__n"></span><button type="button" class="tcard__more">Lihat proyek <span aria-hidden="true">↗</span></button></span>
+          </article>
+          <article class="tcard" data-cat="fe" data-match="HTML|Bootstrap|React|SweetAlert2" style="--c:#E34F26" data-use="Struktur halaman semantik dan aksesibel, termasuk portofolio ini.">
+            <span class="tcard__top"><span class="tcard__ico" data-txt="HTML"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" width="28" height="28" loading="lazy" draggable="false" /></span><span class="tcard__go" aria-hidden="true">↗</span></span>
+            <span class="tcard__cat">Frontend · Markup</span><span class="tcard__name">HTML5</span>
+            <span class="tcard__use">Struktur halaman semantik dan aksesibel, termasuk portofolio ini.</span>
+            <span class="tcard__foot"><span class="tcard__n"></span><button type="button" class="tcard__more">Lihat proyek <span aria-hidden="true">↗</span></button></span>
+          </article>
+          <article class="tcard" data-cat="fe" data-match="Bootstrap|React|SweetAlert2" style="--c:#1572B6" data-use="Layout responsif, animasi, dan desain yang konsisten. SCSS untuk stylesheet yang lebih besar.">
+            <span class="tcard__top"><span class="tcard__ico" data-txt="CSS"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" width="28" height="28" loading="lazy" draggable="false" /></span><span class="tcard__go" aria-hidden="true">↗</span></span>
+            <span class="tcard__cat">Frontend · Styling</span><span class="tcard__name">CSS &amp; SCSS</span>
+            <span class="tcard__use">Layout responsif, animasi, dan desain yang konsisten. SCSS untuk stylesheet yang lebih besar.</span>
+            <span class="tcard__foot"><span class="tcard__n"></span><button type="button" class="tcard__more">Lihat proyek <span aria-hidden="true">↗</span></button></span>
+          </article>
+          <article class="tcard" data-cat="tool" data-match="*" style="--c:#F05032" data-use="Versi kode dan repositori publik di github.com/fkhri96.">
+            <span class="tcard__top"><span class="tcard__ico" data-txt="git"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="" width="28" height="28" loading="lazy" draggable="false" /></span><span class="tcard__go" aria-hidden="true">↗</span></span>
+            <span class="tcard__cat">Tools · Versi kode</span><span class="tcard__name">Git &amp; GitHub</span>
+            <span class="tcard__use">Versi kode dan repositori publik di github.com/fkhri96.</span>
+            <span class="tcard__foot"><span class="tcard__n"></span><button type="button" class="tcard__more">Lihat proyek <span aria-hidden="true">↗</span></button></span>
+          </article>
+          <article class="tcard" data-cat="tool" data-match="Python" style="--c:#3776AB" data-use="Eksperimen computer vision: pelacakan tangan dengan OpenCV dan MediaPipe.">
+            <span class="tcard__top"><span class="tcard__ico" data-txt="py"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" width="28" height="28" loading="lazy" draggable="false" /></span><span class="tcard__go" aria-hidden="true">↗</span></span>
+            <span class="tcard__cat">Tools · Computer vision</span><span class="tcard__name">Python</span>
+            <span class="tcard__use">Eksperimen computer vision: pelacakan tangan dengan OpenCV dan MediaPipe.</span>
+            <span class="tcard__foot"><span class="tcard__n"></span><button type="button" class="tcard__more">Lihat proyek <span aria-hidden="true">↗</span></button></span>
+          </article>
+          <article class="tcard" data-cat="tool" data-match="" style="--c:#00599C" data-use="Latihan logika, algoritma, dan problem solving (Dev C++)." data-empty="Belum ada proyek di portofolio ini yang memakainya. Saya pakai untuk latihan algoritma dan logika.">
+            <span class="tcard__top"><span class="tcard__ico" data-txt="C++"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/cplusplus/cplusplus-original.svg" alt="" width="28" height="28" loading="lazy" draggable="false" /></span><span class="tcard__go" aria-hidden="true">↗</span></span>
+            <span class="tcard__cat">Tools · Problem solving</span><span class="tcard__name">C++</span>
+            <span class="tcard__use">Latihan logika, algoritma, dan problem solving (Dev C++).</span>
+            <span class="tcard__foot"><span class="tcard__n"></span><button type="button" class="tcard__more">Lihat proyek <span aria-hidden="true">↗</span></button></span>
+          </article>
+          <article class="tcard" data-cat="tool" data-match="" style="--c:#F24E1E" data-use="Merancang tampilan dan alur halaman sebelum mulai coding." data-empty="Dipakai di tahap desain, sebelum proyek mulai dikerjakan.">
+            <span class="tcard__top"><span class="tcard__ico" data-txt="Fg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/figma/figma-original.svg" alt="" width="28" height="28" loading="lazy" draggable="false" /></span><span class="tcard__go" aria-hidden="true">↗</span></span>
+            <span class="tcard__cat">Tools · Desain UI</span><span class="tcard__name">Figma</span>
+            <span class="tcard__use">Merancang tampilan dan alur halaman sebelum mulai coding.</span>
+            <span class="tcard__foot"><span class="tcard__n"></span><button type="button" class="tcard__more">Lihat proyek <span aria-hidden="true">↗</span></button></span>
+          </article>
+          <article class="tcard" data-cat="tool" data-match="*" style="--c:#00C7B7" data-use="Deploy website statis dan frontend, ditambah GitHub Actions untuk otomatisasi.">
+            <span class="tcard__top"><span class="tcard__ico" data-txt="N"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/netlify/netlify-original.svg" alt="" width="28" height="28" loading="lazy" draggable="false" /></span><span class="tcard__go" aria-hidden="true">↗</span></span>
+            <span class="tcard__cat">Tools · Deploy</span><span class="tcard__name">Vercel &amp; Netlify</span>
+            <span class="tcard__use">Deploy website statis dan frontend, ditambah GitHub Actions untuk otomatisasi.</span>
+            <span class="tcard__foot"><span class="tcard__n"></span><button type="button" class="tcard__more">Lihat proyek <span aria-hidden="true">↗</span></button></span>
+          </article>
+          <article class="tcard" data-cat="game" data-match="Lua" style="--c:#5B6BFF" data-use="Bahasa script Roblox: sistem memancing, bertani, ekonomi, quest, dan data pemain.">
+            <span class="tcard__top"><span class="tcard__ico" data-txt="Lua"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/lua/lua-original.svg" alt="" width="28" height="28" loading="lazy" draggable="false" /></span><span class="tcard__go" aria-hidden="true">↗</span></span>
+            <span class="tcard__cat">Game · Scripting</span><span class="tcard__name">Lua (Luau)</span>
+            <span class="tcard__use">Bahasa script Roblox: sistem memancing, bertani, ekonomi, quest, dan data pemain.</span>
+            <span class="tcard__foot"><span class="tcard__n"></span><button type="button" class="tcard__more">Lihat proyek <span aria-hidden="true">↗</span></button></span>
+          </article>
+          <article class="tcard" data-cat="game" data-match="Roblox" style="--c:#e2231a" data-use="Membangun map dan dunia game: danau pancing, kebun, zona, siang-malam, dan cuaca. Kode dikelola dengan Rojo.">
+            <span class="tcard__top"><span class="tcard__ico" data-txt="RS"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 20.5 7.6v8.8L12 21.2 3.5 16.4V7.6Z" fill="#e2231a" opacity=".16" stroke="#e2231a" stroke-width="1.6" stroke-linejoin="round"/><path d="M3.8 7.8 12 12.4l8.2-4.6M12 12.4v8.5" stroke="#e2231a" stroke-width="1.6" stroke-linejoin="round" fill="none"/><path d="M6.5 14.6l2.6 1.5M6.5 11.8l2.6 1.5" stroke="#e2231a" stroke-width="1.4" stroke-linecap="round"/></svg></span><span class="tcard__go" aria-hidden="true">↗</span></span>
+            <span class="tcard__cat">Game · Map &amp; world</span><span class="tcard__name">Roblox Studio</span>
+            <span class="tcard__use">Membangun map dan dunia game: danau pancing, kebun, zona, siang-malam, dan cuaca. Kode dikelola dengan Rojo.</span>
+            <span class="tcard__foot"><span class="tcard__n"></span><button type="button" class="tcard__more">Lihat proyek <span aria-hidden="true">↗</span></button></span>
+          </article>
+        </div>
+          </div>
+        </div>
+
+        <h3 class="subhead reveal">Cara kerja <span class="accent">sistem</span> yang saya bangun</h3>
+        <div class="bento">
+          <!-- Alur request: diagram arsitektur back-end yang "hidup" (simulasi). Node, garis, dan paket dibuat oleh script.js -->
+          <article class="bcard bcard--flow reveal">
+            <div class="bcard__head">
+              <h3 class="bcard__title">Alur request</h3>
+              <span class="live"><span class="pulse-dot"></span>simulasi</span>
+            </div>
+            <div class="flow" id="flow" role="img" aria-label="Simulasi alur request: Client mengirim request ke Laravel API, yang memakai Auth, Queue, MySQL, Midtrans, Gemini AI, dan bot WhatsApp"></div>
+            <p class="flow__cap" id="flowCap" aria-live="polite">Arahkan kursor ke salah satu komponen untuk melihat perannya.</p>
+            <ol class="flow__log" id="flowLog" aria-label="Log request terbaru"></ol>
+          </article>
+
+          <!-- Tech orbit: bola logo 3D (canvas), bisa diseret -->
+          <article class="bcard bcard--orbit reveal">
+            <div class="bcard__head">
+              <h3 class="bcard__title">Tech orbit</h3>
+              <span class="bcard__hint">seret untuk memutar</span>
+            </div>
+            <div class="orbit" id="orbit">
+              <canvas id="orbitCv" role="img" aria-label="Bola logo teknologi yang berputar: PHP, Laravel, MySQL, Node.js, JavaScript, HTML, CSS, React, Bootstrap, Git, Composer, Python, REST API, Midtrans, Gemini"></canvas>
+              <span class="orbit__tip" id="orbitTip" hidden></span>
+            </div>
+          </article>
+
+          <!-- Kelompok skill -->
+          <article class="bcard bcard--groups reveal">
+            <div class="group">
+              <div class="group__head"><span class="group__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="7" rx="2"/><rect x="3.5" y="13" width="17" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg></span><h4>Back-End</h4><span class="group__n">4</span></div>
+              <ul class="group__list"><li>PHP &amp; Laravel</li><li>REST API</li><li>Auth &amp; OTP</li><li>Node.js</li></ul>
+            </div>
+            <div class="group">
+              <div class="group__head"><span class="group__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13"/><path d="M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg></span><h4>Database</h4><span class="group__n">3</span></div>
+              <ul class="group__list"><li>MySQL</li><li>Eloquent ORM</li><li>Migration &amp; seeder</li></ul>
+            </div>
+            <div class="group">
+              <div class="group__head"><span class="group__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7V3.5M15 7V3.5"/><path d="M6.5 7h11v4a5.5 5.5 0 0 1-11 0V7Z"/><path d="M12 16.5v4"/></svg></span><h4>Integrasi</h4><span class="group__n">4</span></div>
+              <ul class="group__list"><li>Midtrans</li><li>Gemini API</li><li>OpenAI</li><li>WhatsApp (Baileys)</li></ul>
+            </div>
+            <div class="group">
+              <div class="group__head"><span class="group__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="m7 10 3 2.5L7 15M12.5 15H17"/></svg></span><h4>Tools &amp; Deploy</h4><span class="group__n">4</span></div>
+              <ul class="group__list"><li>Git &amp; GitHub</li><li>Composer</li><li>Laragon</li><li>Vercel / Netlify / VPS</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="beam" aria-hidden="true"><i class="beam__line"></i><span class="beam__chip"><b>03</b>Layanan</span></div>
+
+    <!-- ============ 03 · LAYANAN (daftar akordeon) ============ -->
+    <section class="section" id="services">
+      <span class="bgword" aria-hidden="true">HIRE</span>
+      <div class="container">
+        <header class="section__head reveal">
+          <div>
+            <h2 class="section__title">Layanan &amp; <span class="accent">Produk</span></h2>
+          </div>
+          <div class="section__side">
+            <p class="section__sub">Semua bisa dipesan lewat WhatsApp atau Telegram. Klik baris untuk melihat rincian dan harga.</p>
+            <a href="#contact" class="pill-link">Diskusikan proyek <span aria-hidden="true">↗</span></a>
+          </div>
+        </header>
+
+        <div class="xlist reveal" id="xlist">
+          <div class="xrow">
+            <button type="button" class="xrow__head" aria-expanded="false" aria-controls="x1">
+              <span class="xrow__no">01</span><span class="xrow__name">Website &amp; <i>Sistem Informasi</i></span><span class="xrow__tags">Laravel · React · MySQL</span><span class="xrow__plus" aria-hidden="true"></span>
+              <span class="xrow__flow" aria-hidden="true" data-thumbs="assets/projects/aelstr.jpg|assets/projects/absensi-kampus.jpg|assets/projects/lapor_desa.jpg|assets/projects/catatanguru.jpg">Website &amp; Sistem Informasi</span>
+            </button>
+            <div class="xrow__panel" id="x1" role="region" hidden>
+              <div class="xrow__inner">
+                <div>
+                  <p class="xrow__lead">Website cepat, responsif, dan mudah dikelola, dari landing page sampai sistem internal dengan database.</p>
+                  <p class="xrow__k">Yang kamu dapat</p>
+                  <ul class="checks">
+                    <li>Landing page &amp; web profil perusahaan</li>
+                    <li>Sistem akademik / absensi / kasir</li>
+                    <li>Backend Laravel + frontend React atau Blade</li>
+                    <li>Responsif mobile &amp; SEO dasar</li>
+                    <li>Deploy + domain (Vercel / Netlify / VPS)</li>
+                  </ul>
+                </div>
+                <div class="xrow__aside">
+                  <div class="price"><small>Mulai dari</small><b>Rp 500rb</b><span>/ proyek</span></div>
+                  <div class="svc__cta">
+                    <a href="#" class="btn btn--primary btn--sm" data-wa="Halo Ael, saya tertarik dengan Jasa Pembuatan Website & Sistem Informasi.">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5Z"/></svg>WhatsApp
+                    </a>
+                    <a href="https://t.me/Ririiah" class="btn btn--ghost btn--sm" data-tg="Halo Ael, saya tertarik dengan Jasa Pembuatan Website & Sistem Informasi." target="_blank" rel="noopener">Telegram</a>
+                  </div>
+                  <button type="button" class="xfeat" data-open-work="0">
+                    <img src="assets/projects/aelstr.jpg" alt="" width="1896" height="1198" loading="lazy" onerror="this.remove()" />
+                    <span><small>Contoh proyek</small><b>AelSTR</b></span><span aria-hidden="true">↗</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="xrow">
+            <button type="button" class="xrow__head" aria-expanded="false" aria-controls="x2">
+              <span class="xrow__no">02</span><span class="xrow__name">Bot Otomatisasi &amp; <i>Integrasi API</i></span><span class="xrow__tags">Node.js · Midtrans · AI</span><span class="xrow__plus" aria-hidden="true"></span>
+              <span class="xrow__flow" aria-hidden="true">Bot Otomatisasi &amp; Integrasi API</span>
+            </button>
+            <div class="xrow__panel" id="x2" role="region" hidden>
+              <div class="xrow__inner">
+                <div>
+                  <p class="xrow__lead">Biarkan bot bekerja 24/7: balas pelanggan, terima pembayaran, dan jawab pertanyaan dengan AI.</p>
+                  <p class="xrow__k">Yang kamu dapat</p>
+                  <ul class="checks">
+                    <li>Bot WhatsApp Node.js (Baileys)</li>
+                    <li>Integrasi payment gateway (Midtrans)</li>
+                    <li>AI chatbot (Gemini / OpenAI)</li>
+                    <li>Auto-reply, menu, &amp; notifikasi</li>
+                    <li>Integrasi REST API pihak ketiga</li>
+                  </ul>
+                </div>
+                <div class="xrow__aside">
+                  <div class="price"><small>Mulai dari</small><b>Rp 300rb</b><span>/ bot</span></div>
+                  <div class="svc__cta">
+                    <a href="#" class="btn btn--primary btn--sm" data-wa="Halo Ael, saya tertarik dengan Jasa Bot Otomatisasi & Integrasi API.">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5Z"/></svg>WhatsApp
+                    </a>
+                    <a href="https://t.me/Ririiah" class="btn btn--ghost btn--sm" data-tg="Halo Ael, saya tertarik dengan Jasa Bot Otomatisasi & Integrasi API." target="_blank" rel="noopener">Telegram</a>
+                  </div>
+                  <button type="button" class="xfeat" data-open-work="4">
+                    <img src="assets/projects/asisten-belajar-ai.jpg" alt="" width="1280" height="800" loading="lazy" onerror="this.remove()" />
+                    <span><small>Contoh integrasi AI</small><b>Asisten Belajar AI</b></span><span aria-hidden="true">↗</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="xrow">
+            <button type="button" class="xrow__head" aria-expanded="false" aria-controls="x3">
+              <span class="xrow__no">03</span><span class="xrow__name">Kartu Ucapan <i>Digital</i></span><span class="xrow__tags">Desain · Kirim via chat</span><span class="xrow__plus" aria-hidden="true"></span>
+              <span class="xrow__flow" aria-hidden="true">Kartu Ucapan Digital</span>
+            </button>
+            <div class="xrow__panel" id="x3" role="region" hidden>
+              <div class="xrow__inner">
+                <div><p class="xrow__lead">Desain sesuai acara dan nama, dikirim lewat WhatsApp atau Telegram.</p></div>
+                <div class="xrow__aside">
+                  <div class="price price--sm"><small>Mulai dari</small><b>Rp 50rb</b></div>
+                  <div class="svc__cta">
+                    <a href="#" class="btn btn--primary btn--sm" data-wa="Halo Ael, saya mau pesan kartu ucapan.">WhatsApp</a>
+                    <a href="https://t.me/Ririiah" class="btn btn--ghost btn--sm" data-tg="Halo Ael, saya mau pesan kartu ucapan." target="_blank" rel="noopener">Telegram</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="xrow">
+            <button type="button" class="xrow__head" aria-expanded="false" aria-controls="x4">
+              <span class="xrow__no">04</span><span class="xrow__name">Top Up <i>Semua Game</i></span><span class="xrow__tags">Semua game · Proses via chat</span><span class="xrow__plus" aria-hidden="true"></span>
+              <span class="xrow__flow" aria-hidden="true">Top Up Semua Game</span>
+            </button>
+            <div class="xrow__panel" id="x4" role="region" hidden>
+              <div class="xrow__inner">
+                <div><p class="xrow__lead">Sebut game dan nominalnya, siapkan User ID, lalu diproses lewat chat.</p></div>
+                <div class="xrow__aside">
+                  <div class="price price--sm"><small>Harga</small><b>Sesuai nominal</b></div>
+                  <div class="svc__cta">
+                    <a href="#" class="btn btn--primary btn--sm" data-wa="Halo Ael, saya mau top up game.">WhatsApp</a>
+                    <a href="https://t.me/Ririiah" class="btn btn--ghost btn--sm" data-tg="Halo Ael, saya mau top up game." target="_blank" rel="noopener">Telegram</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="xrow">
+            <button type="button" class="xrow__head" aria-expanded="false" aria-controls="x5">
+              <span class="xrow__no">05</span><span class="xrow__name">Jual Beli <i>Akun Game</i></span><span class="xrow__tags">Jual · Beli · Cek akun</span><span class="xrow__plus" aria-hidden="true"></span>
+              <span class="xrow__flow" aria-hidden="true">Jual Beli Akun Game</span>
+            </button>
+            <div class="xrow__panel" id="x5" role="region" hidden>
+              <div class="xrow__inner">
+                <div><p class="xrow__lead">Mau jual akunmu atau cari akun tertentu? Detail dan harga dibahas di chat.</p></div>
+                <div class="xrow__aside">
+                  <div class="price price--sm"><small>Harga</small><b>Sesuai akun</b></div>
+                  <div class="svc__cta">
+                    <a href="#" class="btn btn--primary btn--sm" data-wa="Halo Ael, saya mau jual atau beli akun game.">WhatsApp</a>
+                    <a href="https://t.me/Ririiah" class="btn btn--ghost btn--sm" data-tg="Halo Ael, saya mau jual atau beli akun game." target="_blank" rel="noopener">Telegram</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="faq">
+          <header class="faq__head reveal">
+            <p class="section__kicker">FAQ</p>
+            <h3 class="faq__title">Pertanyaan yang sering <span class="accent">diajukan</span></h3>
+            <p class="section__sub">Belum terjawab? Tanyakan langsung lewat form kontak.</p>
+          </header>
+          <div class="faq__list reveal">
+            <details class="qa">
+              <summary>Bagaimana cara memesan layanan?</summary>
+              <p>Pilih layanan di atas lalu klik WhatsApp atau Telegram. Pesan otomatis terisi, kamu tinggal menambahkan kebutuhanmu. Detail, harga akhir, dan jadwal kita sepakati di chat.</p>
+            </details>
+            <details class="qa">
+              <summary>Teknologi apa yang dipakai untuk website?</summary>
+              <p>Backend dengan Laravel dan database MySQL. Tampilan bisa memakai Blade + Bootstrap atau frontend terpisah dengan React yang memanggil REST API.</p>
+            </details>
+            <details class="qa">
+              <summary>Apakah website bisa langsung online?</summary>
+              <p>Bisa. Layanan website sudah termasuk deploy dan pemasangan domain, ke Vercel, Netlify, atau VPS sesuai kebutuhan aplikasinya.</p>
+            </details>
+            <details class="qa">
+              <summary>Bisa minta bot yang terhubung ke pembayaran atau AI?</summary>
+              <p>Bisa. Bot WhatsApp dapat dihubungkan ke Midtrans untuk pembayaran otomatis dan ke Gemini atau OpenAI untuk menjawab pertanyaan pelanggan.</p>
+            </details>
+            <details class="qa">
+              <summary>Bagaimana sistem pembayarannya?</summary>
+              <p>Pesanan dan pembayaran dikonfirmasi langsung lewat chat sebelum pengerjaan dimulai.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="beam" aria-hidden="true"><i class="beam__line"></i><span class="beam__chip"><b>04</b>About</span></div>
+
+    <!-- ============ 04 · ABOUT (angka, profil, kartu ID bertali, kartu bertumpuk) ============ -->
+    <section class="section" id="about">
+      <span class="bgword" aria-hidden="true">ABOUT</span>
+      <div class="container">
+        <div class="hstats">
+          <article class="hstat reveal"><span class="hstat__k">01 · Portofolio</span><b data-count="6" data-suffix="+">0</b><span class="hstat__t">Proyek di portofolio</span><small>Web app, sistem informasi, AI &amp; eksperimen</small></article>
+          <article class="hstat reveal"><span class="hstat__k">02 · Stack</span><b data-count="12" data-suffix="+">0</b><span class="hstat__t">Teknologi dipakai</span><small>Back-end, integrasi, frontend &amp; tools</small></article>
+          <article class="hstat reveal"><span class="hstat__k">03 · Layanan</span><b data-count="5" data-suffix="+">0</b><span class="hstat__t">Layanan aktif</span><small>Website, bot, kartu ucapan, top up, akun game</small></article>
+          <article class="hstat reveal"><span class="hstat__k">04 · Kuliah</span><b data-count="2026">0</b><span class="hstat__t">Mulai kuliah</span><small>S1 Teknik Informatika · semester 1</small></article>
+        </div>
+
+        <div class="about__grid">
+          <div class="about__body">
+            <header class="section__head section__head--stack reveal">
+              <div>
+                <h2 class="section__title">Junior <span class="accent">Full-Stack Developer</span></h2>
+              </div>
+            </header>
+            <div class="reveal">
+              <h3 class="about__name">Alhady Fakhri Algayansyah</h3>
+              <dl class="meta">
+                <div><dt>Fokus</dt><dd>Full-Stack Web</dd></div>
+                <div><dt>Frontend</dt><dd>HTML, CSS, JS, React</dd></div>
+                <div><dt>Game dev</dt><dd>Roblox Studio (Luau)</dd></div>
+              </dl>
+              <p>Halo! Saya mahasiswa semester 1 Teknik Informatika di Universitas Boyolali (angkatan 2026) yang suka membangun aplikasi utuh: dari struktur database dan logika bisnis di server, sampai tampilan yang enak dipakai di browser. Di luar web, saya membuat map dan sistem game di Roblox Studio.</p>
+              <p>Sehari-hari saya membangun aplikasi dengan <span class="hl">Laravel</span> dan <span class="hl">MySQL</span>, dari sistem absensi multi-role sampai platform top-up dengan autentikasi OTP email dan pembayaran <span class="hl">Midtrans</span>. Untuk tampilan saya memakai <span class="hl">HTML, CSS, JavaScript</span>, Bootstrap, dan React. Saya juga menulis bot WhatsApp dengan Node.js, menghubungkan aplikasi ke AI seperti Gemini dan OpenAI, dan sedang menggarap game Roblox <span class="hl">Kampung Pancing &amp; Tani</span> dengan Luau, serta membangun map untuk game kolaborasi <span class="hl">Treasure Hunting</span>.</p>
+              <div class="about__cta">
+                <a href="cv.pdf" class="btn btn--primary" id="cvBtn" download>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>Unduh CV
+                </a>
+                <a href="https://github.com/fkhri96" target="_blank" rel="noopener" class="btn btn--ghost">Lihat GitHub ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panggung kartu ID: tali dan kartu digerakkan simulasi fisika di script.js -->
+          <div class="id-stage" id="stage">
+            <svg class="strap" id="strap" aria-hidden="true">
+              <path class="strap__edge" id="strapEdge" d="M0 0"/>
+              <path id="strapPath" class="strap__band" d="M0 0"/>
+              <text class="strap__text" dy="3"><textPath href="#strapPath" id="strapText">FKHRI96 • BACK-END • FKHRI96 • BACK-END • FKHRI96 • BACK-END • FKHRI96 • BACK-END • FKHRI96 • BACK-END •</textPath></text>
+            </svg>
+            <span class="stage__hook" id="stageHook" aria-hidden="true"></span>
+
+            <div class="idcard" id="idcard" role="group" tabindex="0" aria-roledescription="kartu ID" aria-label="Kartu ID developer: Alhady Fakhri A., Full-Stack Developer. Klik atau tekan Enter untuk membalik dan melihat QR Instagram.">
+              <div class="idcard__clip" aria-hidden="true"><span></span></div>
+              <div class="idcard__face idcard__face--front">
+                <div class="idcard__head"><span>DEVELOPER ID</span><span>BE · 0096</span></div>
+                <div class="idcard__photo profile-reveal">
+                  <img src="assets/foto-profil.jpg" alt="" class="profile-reveal__img profile-reveal__img--base" width="320" height="320" loading="lazy" draggable="false" />
+                </div>
+                <div class="idcard__name">Alhady Fakhri A.</div>
+                <div class="idcard__role">Full-Stack Developer</div>
+                <dl class="idcard__rows">
+                  <div><dt>Role</dt><dd>Full-Stack · Game Dev</dd></div>
+                  <div><dt>From</dt><dd>Boyolali, Jateng</dd></div>
+                  <div><dt>GitHub</dt><dd>@fkhri96</dd></div>
+                  <div><dt>Stack</dt><dd>Laravel · MySQL</dd></div>
+                </dl>
+                <div class="idcard__foot"><span class="status"><span class="pulse-dot"></span>Active</span><span class="idcard__barcode"></span></div>
+              </div>
+              <!-- Sisi belakang: QR Instagram (assets/qr-instagram.png). Kartu dibalik dengan klik / Enter. -->
+              <div class="idcard__face idcard__face--back" aria-hidden="true">
+                <div class="idcard__head"><span>SCAN ME</span><span>INSTAGRAM</span></div>
+                <div class="idcard__qrbox"><img src="assets/qr-instagram.png" alt="QR code Instagram @ryalwaysv2" width="1000" height="1000" loading="lazy" decoding="async" draggable="false" /></div>
+                <p class="idcard__ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>@ryalwaysv2</p>
+                <a class="idcard__iglink" href="https://instagram.com/ryalwaysv2" target="_blank" rel="noopener" tabindex="-1">Buka Instagram <span aria-hidden="true">↗</span></a>
+                <span class="idcard__fliphint">Klik kartu untuk kembali</span>
+              </div>
+            </div>
+            <p class="id-stage__hint">Seret atau klik kartu untuk membalik</p>
+          </div>
+        </div>
+
+        <!-- Kartu bertumpuk saat di-scroll: Pendidikan, Fokus, Eksplorasi, Layanan (tombol nomor = lompat ke kartu) -->
+        <div class="stackwrap">
+          <div class="stackwrap__head reveal">
+            <p class="section__kicker">Pendidikan, fokus &amp; eksplorasi</p>
+            <div class="stackwrap__dots" id="stackDots" role="group" aria-label="Lompat ke kartu"><button type="button">01</button><button type="button">02</button><button type="button">03</button><button type="button">04</button></div>
+          </div>
+          <div class="stack" id="stack">
+            <article class="scard" style="--i:0">
+              <div class="scard__side"><span class="scard__no">01 · Pendidikan</span><h3 class="scard__title">Teknik <i>Informatika</i></h3><p class="scard__sub">Universitas Boyolali · 2026 – sekarang · semester 1</p></div>
+              <ol class="tl">
+                <li class="is-now"><b>Universitas Boyolali</b><span>S1 Teknik Informatika · 2026 – sekarang (semester 1)</span></li>
+                <li><b>SMK Muhammadiyah Boyolali</b><span>Pendidikan kejuruan</span></li>
+                <li><b>SMP Negeri 3 Mojosongo</b><span>Menengah pertama</span></li>
+                <li><b>SD Negeri 3 Mudah</b><span>Sekolah dasar</span></li>
+              </ol>
+            </article>
+            <article class="scard" style="--i:1">
+              <div class="scard__side"><span class="scard__no">02 · Fokus</span><h3 class="scard__title">Fokus <i>Full-Stack</i></h3><p class="scard__sub">Yang paling sering saya kerjakan</p></div>
+              <ol class="tl">
+                <li><b>REST API &amp; autentikasi</b><span>Login, OTP email, hak akses per role</span></li>
+                <li><b>Payment gateway</b><span>Integrasi Midtrans untuk pembayaran otomatis</span></li>
+                <li><b>Desain database</b><span>Relasi tabel MySQL dengan Eloquent ORM</span></li>
+                <li><b>Frontend</b><span>HTML, CSS/SCSS, JavaScript, Bootstrap, React</span></li>
+                <li><b>Game Roblox</b><span>Map &amp; sistem game dengan Luau (Kampung Pancing &amp; Tani, Treasure Hunting)</span></li>
+              </ol>
+            </article>
+            <article class="scard" style="--i:2">
+              <div class="scard__side"><span class="scard__no">03 · Eksplorasi</span><h3 class="scard__title">Sedang <i>dieksplorasi</i></h3><p class="scard__sub">Hal baru yang sedang saya pelajari</p></div>
+              <ul class="chips">
+                <li>Integrasi AI (Gemini, OpenAI)</li>
+                <li>Bot WhatsApp (Baileys)</li>
+                <li>Otomatisasi &amp; scripting</li>
+                <li>Computer vision (OpenCV)</li>
+                <li>C++ &amp; problem solving</li>
+                <li>Membuat game di Roblox Studio (Luau)</li>
+              </ul>
+            </article>
+            <article class="scard" style="--i:3">
+              <div class="scard__side"><span class="scard__no">04 · Layanan</span><h3 class="scard__title">Layanan <i>aktif</i></h3><p class="scard__sub">Bisa dipesan sekarang</p></div>
+              <div>
+                <ol class="tl">
+                  <li><b>Website &amp; sistem informasi</b><span>Mulai Rp 500rb / proyek</span></li>
+                  <li><b>Bot &amp; integrasi API</b><span>Mulai Rp 300rb / bot</span></li>
+                  <li><b>Kartu ucapan, top up, akun game</b><span>Pesan lewat chat</span></li>
+                </ol>
+                <a href="#services" class="icard__link">Lihat semua layanan →</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="beam" aria-hidden="true"><i class="beam__line"></i><span class="beam__chip"><b>05</b>Playlist</span></div>
+
+    <!-- ============ 05 · PLAYLIST: pemutar piringan bentuk koper (pemutar Spotify dimuat saat bagian ini mendekat) ============ -->
+    <section class="section listen" id="playlist">
+      <span class="bgword" aria-hidden="true">VIBES</span>
+      <div class="container listen__grid">
+        <div class="gramo reveal" id="gramo">
+          <button type="button" class="gramo__hit" id="gramoBtn" aria-label="Putar playlist di pemutar piringan" aria-pressed="false"></button>
+          <svg class="gramo__svg" viewBox="0 0 560 430" aria-hidden="true">
+            <defs>
+              <linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f4f1f8"/><stop offset=".5" stop-color="#9d96a8"/><stop offset="1" stop-color="#5d5768"/>
+              </linearGradient>
+              <radialGradient id="gShadow" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="gSheen" cx=".3" cy=".3" r=".8">
+                <stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".5" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="gCone" cx=".5" cy=".42" r=".62">
+                <stop offset="0" stop-color="#4a4452"/><stop offset=".65" stop-color="#17141d"/><stop offset="1" stop-color="#060509"/>
+              </radialGradient>
+              <radialGradient id="gCap" cx=".35" cy=".32" r=".8">
+                <stop offset="0" stop-color="#f6f3fa"/><stop offset="1" stop-color="#6a6375"/>
+              </radialGradient>
+              <radialGradient id="gSpkGlow" cx=".5" cy=".5" r=".5">
+                <stop offset=".55" class="gs-glow-1"/><stop offset="1" class="gs-glow-2"/>
+              </radialGradient>
+              <pattern id="gFabric" width="6" height="6" patternUnits="userSpaceOnUse">
+                <rect class="gramo__fab-bg" width="6" height="6"/><circle class="gramo__fab-dot" cx="3" cy="3" r="1.1"/>
+              </pattern>
+            </defs>
+
+            <!-- bayangan lantai -->
+            <ellipse class="gramo__shadow" cx="272" cy="412" rx="262" ry="20"/>
+
+            <!-- tutup koper yang terbuka: dua speaker + equalizer -->
+            <g transform="matrix(1 0 -.133 .987 312 162)">
+              <rect class="gramo__lid" x="-210" y="-150" width="420" height="150" rx="14"/>
+              <rect class="gramo__fabric" x="-198" y="-140" width="396" height="130" rx="10"/>
+              <g class="gramo__spk" transform="translate(-120 -75)">
+                <circle class="gramo__spkglow" r="70"/>
+                <circle class="gramo__wave" r="50"/><circle class="gramo__wave" r="50"/>
+                <circle class="gramo__spkring" r="50"/>
+                <g class="gramo__cone"><circle r="43" fill="url(#gCone)"/><circle class="gramo__surround" r="44"/><circle class="gramo__conering" r="30"/><circle r="13" fill="url(#gCap)"/></g>
+              </g>
+              <g class="gramo__spk" transform="translate(120 -75)">
+                <circle class="gramo__spkglow" r="70"/>
+                <circle class="gramo__wave" r="50"/><circle class="gramo__wave" r="50"/>
+                <circle class="gramo__spkring" r="50"/>
+                <g class="gramo__cone"><circle r="43" fill="url(#gCone)"/><circle class="gramo__surround" r="44"/><circle class="gramo__conering" r="30"/><circle r="13" fill="url(#gCap)"/></g>
+              </g>
+              <text class="gramo__logo" y="-108" text-anchor="middle">Ael</text>
+              <g class="gramo__eq">
+                <rect x="-41" y="-92" width="8" height="48" rx="2"/><rect x="-29" y="-92" width="8" height="48" rx="2"/><rect x="-17" y="-92" width="8" height="48" rx="2"/>
+                <rect x="-5" y="-92" width="8" height="48" rx="2"/><rect x="7" y="-92" width="8" height="48" rx="2"/><rect x="19" y="-92" width="8" height="48" rx="2"/><rect x="31" y="-92" width="8" height="48" rx="2"/>
+              </g>
+              <text class="gramo__lidtxt" y="-24" text-anchor="middle">HI-FI · STEREO</text>
+            </g>
+
+            <!-- sisi kanan & depan kotak -->
+            <path class="gramo__side" d="M438 318 L522 162 L522 242 L438 398 Z"/>
+            <path class="gramo__handle" d="M454 330 L506 233"/>
+            <path class="gramo__front" d="M18 318 H438 V398 H18 Z"/>
+            <circle class="gramo__lamp" cx="42" cy="350" r="5"/>
+            <text class="gramo__brand" x="58" y="354">AEL · RECORD PLAYER</text>
+            <text class="gramo__brand gramo__brand--s" x="58" y="371">STEREO · 33⅓ RPM</text>
+            <path class="gramo__grille" d="M58 383 H268 M58 390 H268"/>
+            <rect class="gramo__vu" x="292" y="330" width="86" height="54" rx="7"/>
+            <path class="gramo__vuarc" d="M310.5 357.4 A32 32 0 0 1 359.5 357.4"/>
+            <path class="gramo__vuarc gramo__vuarc--hot" d="M348.5 349 A32 32 0 0 1 359.5 357.4"/>
+            <path class="gramo__vutick" d="M310.5 357.4 L314.3 360.6 M321.5 349 L323.6 353.5 M335 346 L335 351 M348.5 349 L346.4 353.5 M359.5 357.4 L355.7 360.6"/>
+            <text class="gramo__vutxt" x="335" y="374" text-anchor="middle">VU</text>
+            <path class="gramo__needle" d="M335 378 L335 343"/>
+            <circle class="gramo__vupin" cx="335" cy="378" r="3"/>
+            <g class="gramo__knob"><circle cx="410" cy="356" r="14"/><path d="M410 356 L410 345"/></g>
+            <rect class="gramo__foot" x="36" y="398" width="28" height="10" rx="3"/>
+            <rect class="gramo__foot" x="394" y="398" width="28" height="10" rx="3"/>
+            <rect class="gramo__foot" x="506" y="242" width="16" height="8" rx="2"/>
+
+            <!-- permukaan atas: piringan hitam -->
+            <g transform="matrix(1 0 -.28 .52 270 240)">
+              <rect class="gramo__top" x="-210" y="-150" width="420" height="300" rx="16"/>
+              <circle class="gramo__well" cx="-60" r="134"/>
+              <g transform="translate(-60 0)">
+                <g class="gramo__vinyl">
+                  <circle class="gramo__platter" r="128"/>
+                  <circle class="gramo__strobe" r="124"/>
+                  <circle class="gramo__record" r="118"/>
+                  <circle class="gramo__groove" r="110"/><circle class="gramo__groove" r="100"/><circle class="gramo__groove" r="90"/>
+                  <circle class="gramo__groove" r="80"/><circle class="gramo__groove" r="70"/><circle class="gramo__groove" r="60"/><circle class="gramo__groove" r="51"/>
+                  <path class="gramo__spark" d="M70 -60 A92 92 0 0 1 88 -26 M-80 50 A95 95 0 0 1 -92 20 M-24 -96 A99 99 0 0 1 22 -97"/>
+                  <circle class="gramo__label" r="40"/>
+                  <text class="gramo__ltxt" y="3" text-anchor="middle">AEL</text>
+                  <text class="gramo__ltxt gramo__ltxt--s" y="25" text-anchor="middle">SIDE A</text>
+                </g>
+                <circle class="gramo__sheen" r="118"/>
+                <circle class="gramo__spindle" r="5"/>
+              </g>
+              <circle class="gramo__armbase" cx="150" cy="-100" r="28"/>
+              <circle class="gramo__rest" cx="162" cy="52" r="7"/>
+              <circle class="gramo__power" cx="-182" cy="124" r="9"/>
+              <text class="gramo__speed" x="128" y="136">33 · 45</text>
+            </g>
+
+            <!-- tonearm: turun ke piringan saat musik menyala -->
+            <g class="gramo__pivot"><rect x="440" y="178" width="16" height="10"/><ellipse class="gramo__pivot-top" cx="448" cy="178" rx="9" ry="5"/></g>
+            <g transform="matrix(1 0 -.28 .52 270 230)">
+              <g transform="translate(150 -100)">
+                <g class="gramo__arm">
+                  <path class="gramo__weight" d="M0 0 L17 -19.8"/>
+                  <path class="gramo__armbar" d="M0 0 L-110.9 129.4"/>
+                  <path class="gramo__head" d="M-117.8 123.5 L-104 135.3 L-121 155.1 L-134.7 143.3 Z"/>
+                  <circle class="gramo__cap" r="9"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+          <!-- not musik yang melayang keluar dari speaker -->
+          <div class="gramo__notes" aria-hidden="true"><i>♪</i><i>♫</i><i>♪</i><i>♬</i><i>♫</i><i>♪</i></div>
+          <p class="gramo__hint" id="gramoHint">Klik pemutar untuk memutar musik</p>
+        </div>
+
+        <div class="listen__body">
+          <header class="section__head section__head--stack reveal">
+            <div>
+              <h2 class="section__title">Teman <span class="accent">ngoding</span></h2>
+            </div>
+            <p class="section__sub">Playlist yang biasa menemani saya menulis kode. Putar dari pemutar piringan di samping, musiknya tetap jalan walau kamu lanjut scroll.</p>
+          </header>
+          <div class="listen__panel reveal">
+            <div class="listen__now">
+              <span class="listen__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span class="listen__title"><b>Playlist Ael</b><small id="musicState">Belum diputar</small></span>
+              <button type="button" class="listen__play" id="musicBtn" aria-label="Putar playlist">
+                <svg class="listen__ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+                <svg class="listen__ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5h3.6v13H7zM13.4 5.5H17v13h-3.6z"/></svg>
+              </button>
+            </div>
+            <div class="music__embed"><div id="spotifyEmbed"></div><p class="music__loading">Memuat Spotify…</p></div>
+            <p class="music__note">Belum login Spotify di browser ini? Tiap lagu hanya diputar 30 detik. <a href="https://open.spotify.com/playlist/3RTYzxeTg9Nn7V6vf6TW0M" target="_blank" rel="noopener">Buka di Spotify ↗</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="beam" aria-hidden="true"><i class="beam__line"></i><span class="beam__chip"><b>06</b>Sertifikat</span></div>
+
+    <!-- ============ 06 · SERTIFIKAT ============ -->
+    <!-- Tiap <article class="cred"> = satu sertifikat. Untuk mengisi sertifikat asli:
+         1. ganti <span class="cred__paper">…</span> dengan <img class="cred__img" src="assets/certs/nama-file.jpg" alt="Sertifikat …" loading="lazy" />
+         2. hapus class "is-soon" dan elemen <span class="cred__soon">, isi data-issuer (penerbit) dan teks judul/keterangan
+         3. opsional: data-verify="https://link-verifikasi" untuk tombol "Verifikasi sertifikat"
+         Lebih dari 6 kartu = muncul tombol "Lihat semua" otomatis. -->
+    <section class="section" id="certs">
+      <span class="bgword" aria-hidden="true">CERTS</span>
+      <div class="container">
+        <header class="section__head reveal">
+          <div>
+            <h2 class="section__title">Learning <span class="accent">Milestones</span></h2>
+          </div>
+          <p class="section__sub">Kursus, pelatihan, dan acara yang mendukung skill back-end saya. Klik kartu untuk melihatnya lebih besar.</p>
+        </header>
+        <div class="creds" id="creds">
+          <article class="cred is-soon" tabindex="0" role="button" data-issuer="Segera ditambahkan" data-cat="Back-End" aria-label="Lihat sertifikat PHP &amp; Laravel">
+            <div class="cred__media">
+              <span class="cred__paper" aria-hidden="true"><i class="cred__seal"></i><b>Certificate</b><em>PHP &amp; Laravel</em><span class="cred__lines"><i></i><i></i><i></i></span></span>
+              <span class="cred__soon">Segera</span>
+              <span class="cred__go" aria-hidden="true">↗</span>
+            </div>
+            <p class="cred__meta"><span>01</span> · <span>Segera ditambahkan</span></p>
+            <h3 class="cred__title">PHP &amp; Laravel</h3>
+            <p class="cred__desc">Slot untuk sertifikat kursus atau pelatihan PHP dan Laravel: routing, Eloquent, autentikasi, dan REST API.</p>
+            <p class="cred__foot"><span>Back-End</span><span>Lihat ↵</span></p>
+          </article>
+          <article class="cred is-soon" tabindex="0" role="button" data-issuer="Segera ditambahkan" data-cat="Database" aria-label="Lihat sertifikat Database &amp; SQL">
+            <div class="cred__media">
+              <span class="cred__paper" aria-hidden="true"><i class="cred__seal"></i><b>Certificate</b><em>Database &amp; SQL</em><span class="cred__lines"><i></i><i></i><i></i></span></span>
+              <span class="cred__soon">Segera</span>
+              <span class="cred__go" aria-hidden="true">↗</span>
+            </div>
+            <p class="cred__meta"><span>02</span> · <span>Segera ditambahkan</span></p>
+            <h3 class="cred__title">Database &amp; SQL</h3>
+            <p class="cred__desc">Slot untuk sertifikat perancangan database, MySQL, dan penulisan query SQL.</p>
+            <p class="cred__foot"><span>Database</span><span>Lihat ↵</span></p>
+          </article>
+          <article class="cred is-soon" tabindex="0" role="button" data-issuer="Segera ditambahkan" data-cat="API &amp; Integrasi" aria-label="Lihat sertifikat REST API &amp; Payment">
+            <div class="cred__media">
+              <span class="cred__paper" aria-hidden="true"><i class="cred__seal"></i><b>Certificate</b><em>REST API &amp; Payment</em><span class="cred__lines"><i></i><i></i><i></i></span></span>
+              <span class="cred__soon">Segera</span>
+              <span class="cred__go" aria-hidden="true">↗</span>
+            </div>
+            <p class="cred__meta"><span>03</span> · <span>Segera ditambahkan</span></p>
+            <h3 class="cred__title">REST API &amp; Payment</h3>
+            <p class="cred__desc">Slot untuk sertifikat pembuatan REST API dan integrasi layanan seperti payment gateway.</p>
+            <p class="cred__foot"><span>API &amp; Integrasi</span><span>Lihat ↵</span></p>
+          </article>
+          <article class="cred is-soon" tabindex="0" role="button" data-issuer="Segera ditambahkan" data-cat="Tools" aria-label="Lihat sertifikat Git &amp; GitHub">
+            <div class="cred__media">
+              <span class="cred__paper" aria-hidden="true"><i class="cred__seal"></i><b>Certificate</b><em>Git &amp; GitHub</em><span class="cred__lines"><i></i><i></i><i></i></span></span>
+              <span class="cred__soon">Segera</span>
+              <span class="cred__go" aria-hidden="true">↗</span>
+            </div>
+            <p class="cred__meta"><span>04</span> · <span>Segera ditambahkan</span></p>
+            <h3 class="cred__title">Git &amp; GitHub</h3>
+            <p class="cred__desc">Slot untuk sertifikat version control dan kolaborasi kode memakai Git dan GitHub.</p>
+            <p class="cred__foot"><span>Tools</span><span>Lihat ↵</span></p>
+          </article>
+          <article class="cred is-soon" tabindex="0" role="button" data-issuer="Segera ditambahkan" data-cat="AI" aria-label="Lihat sertifikat AI untuk Developer">
+            <div class="cred__media">
+              <span class="cred__paper" aria-hidden="true"><i class="cred__seal"></i><b>Certificate</b><em>AI untuk Developer</em><span class="cred__lines"><i></i><i></i><i></i></span></span>
+              <span class="cred__soon">Segera</span>
+              <span class="cred__go" aria-hidden="true">↗</span>
+            </div>
+            <p class="cred__meta"><span>05</span> · <span>Segera ditambahkan</span></p>
+            <h3 class="cred__title">AI untuk Developer</h3>
+            <p class="cred__desc">Slot untuk sertifikat pemanfaatan AI API (Gemini / OpenAI) di dalam aplikasi.</p>
+            <p class="cred__foot"><span>AI</span><span>Lihat ↵</span></p>
+          </article>
+          <article class="cred is-soon" tabindex="0" role="button" data-issuer="Segera ditambahkan" data-cat="Kampus" aria-label="Lihat sertifikat Seminar &amp; Pelatihan">
+            <div class="cred__media">
+              <span class="cred__paper" aria-hidden="true"><i class="cred__seal"></i><b>Certificate</b><em>Seminar &amp; Pelatihan</em><span class="cred__lines"><i></i><i></i><i></i></span></span>
+              <span class="cred__soon">Segera</span>
+              <span class="cred__go" aria-hidden="true">↗</span>
+            </div>
+            <p class="cred__meta"><span>06</span> · <span>Segera ditambahkan</span></p>
+            <h3 class="cred__title">Seminar &amp; Pelatihan</h3>
+            <p class="cred__desc">Slot untuk sertifikat seminar, workshop, dan kegiatan di Universitas Boyolali.</p>
+            <p class="cred__foot"><span>Kampus</span><span>Lihat ↵</span></p>
+          </article>
+        </div>
+        <div class="creds__more"><button type="button" class="creds__toggle" id="credToggle" hidden></button></div>
+      </div>
+    </section>
+
+    <div class="beam" aria-hidden="true"><i class="beam__line"></i><span class="beam__chip"><b>07</b>Kemampuan</span></div>
+
+    <!-- ============ 07 · KEMAMPUAN & BUKTI ============ -->
+    <!-- Kiri: map berisi catatan skill (arahkan kursor = catatan keluar, bisa diseret / diklik).
+         Kanan: tiap kemampuan + proyek yang membuktikannya (berganti sendiri, bisa ditahan). -->
+    <section class="section" id="skillset">
+      <span class="bgword" aria-hidden="true">SKILLS</span>
+      <div class="container">
+        <header class="section__head reveal">
+          <div>
+            <h2 class="section__title">Built on <span class="accent">real projects</span></h2>
+          </div>
+          <p class="section__sub">Bukan sekadar daftar skill: tiap kemampuan di bawah sudah saya pakai di proyek nyata. Arahkan kursor ke map, lalu seret atau klik catatannya.</p>
+        </header>
+        <div class="trust">
+          <div class="folder reveal" id="folder">
+            <div class="folder__notes" id="folderNotes">
+            <button type="button" class="note" data-go="0" style="--i:0">REST API rapi</button>
+            <button type="button" class="note" data-go="1" style="--i:1">Frontend responsif</button>
+            <button type="button" class="note" data-go="2" style="--i:2">Auth &amp; OTP</button>
+            <button type="button" class="note" data-go="3" style="--i:3">Payment gateway</button>
+            <button type="button" class="note" data-go="4" style="--i:4">Desain database</button>
+            <button type="button" class="note" data-go="5" style="--i:5">Integrasi AI</button>
+            <button type="button" class="note" data-go="6" style="--i:6">Bot &amp; skrip</button>
+            <button type="button" class="note" data-go="7" style="--i:7">Game &amp; map Roblox</button>
+            </div>
+            <div class="folder__body" aria-hidden="true">
+              <span class="folder__back"></span><span class="folder__paper"></span><span class="folder__paper folder__paper--2"></span>
+              <span class="folder__front"><b>Skill &amp; Bukti</b><small>8 kemampuan · 6 proyek</small></span>
+            </div>
+            <p class="folder__hint">Arahkan ke map · seret atau klik catatan</p>
+          </div>
+          <div class="proof reveal" id="proof" role="region" aria-roledescription="carousel" aria-label="Kemampuan dan proyek yang membuktikannya">
+            <div class="proof__top">
+              <span class="proof__count" id="proofCount">01 / 08</span>
+              <span class="proof__tag" id="proofTag">Back-End</span>
+              <span class="proof__sub" id="proofSub">REST API rapi</span>
+              <span class="proof__ctl">
+                <button type="button" class="proof__hold" id="proofHold" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z" fill="currentColor"/></svg><span>Tahan</span></button>
+                <button type="button" class="proof__btn" id="proofPrev" aria-label="Kemampuan sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                <button type="button" class="proof__btn" id="proofNext" aria-label="Kemampuan berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+              </span>
+            </div>
+            <div class="proof__bar" aria-hidden="true"><i id="proofBar"></i></div>
+            <div class="proof__slides" id="proofSlides" aria-live="polite">
+            <figure class="proof__slide" data-tag="Back-End" data-sub="REST API rapi">
+              <blockquote>Back-end Laravel dan frontend React saya pisahkan lewat REST API, jadi tiap bagian bisa dikembangkan tanpa saling mengganggu.</blockquote>
+              <figcaption><span class="proof__av" aria-hidden="true">AS</span><span class="proof__who"><b>AelSTR</b><small>Platform top-up game · Laravel API + React</small></span><span class="proof__ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg>Dipakai di proyek</span></figcaption>
+            </figure>
+            <figure class="proof__slide" data-tag="Frontend" data-sub="Frontend responsif">
+              <blockquote>Tampilan saya bangun sendiri dengan HTML, CSS, JavaScript, dan React: responsif di HP, rapi di desktop, dan terhubung langsung ke API.</blockquote>
+              <figcaption><span class="proof__av" aria-hidden="true">AS</span><span class="proof__who"><b>AelSTR &amp; Catatan Guru</b><small>Frontend React · HTML, CSS, JavaScript</small></span><span class="proof__ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg>Dipakai di proyek</span></figcaption>
+            </figure>
+            <figure class="proof__slide" data-tag="Keamanan" data-sub="Auth &amp; OTP">
+              <blockquote>Login dengan OTP email, validasi tiap request, dan hak akses per peran selalu saya rancang sejak awal, bukan ditambal belakangan.</blockquote>
+              <figcaption><span class="proof__av" aria-hidden="true">AS</span><span class="proof__who"><b>AelSTR &amp; Absensi Kampus</b><small>OTP email · multi-role Admin, Dosen, Mahasiswa</small></span><span class="proof__ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg>Dipakai di proyek</span></figcaption>
+            </figure>
+            <figure class="proof__slide" data-tag="Integrasi" data-sub="Payment gateway">
+              <blockquote>Integrasi Midtrans membuat pembayaran dan status pesanan berjalan otomatis, tanpa perlu dicek satu per satu secara manual.</blockquote>
+              <figcaption><span class="proof__av" aria-hidden="true">AS</span><span class="proof__who"><b>AelSTR</b><small>Midtrans · pembayaran otomatis</small></span><span class="proof__ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg>Dipakai di proyek</span></figcaption>
+            </figure>
+            <figure class="proof__slide" data-tag="Database" data-sub="Desain database">
+              <blockquote>Tabel MySQL dan relasi Eloquent saya rancang supaya data pengguna, presensi, dan transaksi tetap rapi saat sistemnya membesar.</blockquote>
+              <figcaption><span class="proof__av" aria-hidden="true">AK</span><span class="proof__who"><b>Absensi Kampus</b><small>Sistem presensi · QR Code &amp; validasi foto</small></span><span class="proof__ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg>Dipakai di proyek</span></figcaption>
+            </figure>
+            <figure class="proof__slide" data-tag="AI" data-sub="Integrasi AI">
+              <blockquote>Gemini saya pakai di Ael untuk meringkas PDF, artikel, video YouTube, dan rekaman suara, lalu menjawab pertanyaan tentang isinya lengkap dengan nomor halaman.</blockquote>
+              <figcaption><span class="proof__av" aria-hidden="true">AB</span><span class="proof__who"><b>Asisten Belajar AI</b><small>Next.js · Supabase · Gemini</small></span><span class="proof__ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg>Dipakai di proyek</span></figcaption>
+            </figure>
+            <figure class="proof__slide" data-tag="Otomatisasi" data-sub="Bot &amp; skrip">
+              <blockquote>Bot WhatsApp dengan Node.js (Baileys) dan skrip kecil saya buat untuk memangkas pekerjaan yang berulang setiap hari.</blockquote>
+              <figcaption><span class="proof__av" aria-hidden="true">WA</span><span class="proof__who"><b>Proyek pribadi</b><small>Node.js · Baileys · otomatisasi</small></span><span class="proof__ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg>Dipakai di proyek</span></figcaption>
+            </figure>
+            <figure class="proof__slide" data-tag="Game dev" data-sub="Game &amp; map Roblox">
+              <blockquote>Di Roblox Studio saya membangun map dan sistem game dengan Luau: memancing, bertani, ekonomi, quest, siang-malam, dan cuaca.</blockquote>
+              <figcaption><span class="proof__av" aria-hidden="true">KP</span><span class="proof__who"><b>Kampung Pancing &amp; Tani · Treasure Hunting</b><small>Game Roblox · Luau, Rojo &amp; map kolaborasi</small></span><span class="proof__ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg>Dipakai di proyek</span></figcaption>
+            </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PITA TEKS SERIF BESAR ============ -->
+    <div class="tagband" aria-hidden="true"><div class="tagband__track"><span>Building the future</span><span>Clean back-end</span><span>Built with Laravel</span><span>APIs that just work</span><span>Building the future</span><span>Clean back-end</span><span>Built with Laravel</span><span>APIs that just work</span></div></div>
+
+    <!-- ============ 08 · CONTACT + BUKU TAMU ============ -->
+    <section class="section contact" id="contact">
+      <span class="bgword" aria-hidden="true">HELLO</span>
+      <div class="container">
+        <header class="contact__head reveal">
+          <h2 class="section__title contact__title">Mari <span class="accent">Terhubung</span></h2>
+          <p class="section__sub">Punya ide proyek atau ingin berkolaborasi? Kirim pesan lewat form, saya balas lewat WhatsApp.</p>
+        </header>
+
+        <!-- kartu nama 3D yang mengambang dan miring mengikuti kursor -->
+        <div class="biz reveal">
+          <div class="biz__card" id="bizCard">
+            <div class="biz__top"><span class="biz__ava"><img class="tm-dark" src="assets/foto-asli-ungu.jpg" alt="" width="40" height="40" loading="lazy" draggable="false" /><img class="tm-light" src="assets/foto-asli.jpg" alt="" width="40" height="40" loading="lazy" draggable="false" /></span><span>AEL · BE-0096</span></div>
+            <div class="biz__mid"><b>Alhady Fakhri A.</b><span>Full-Stack Developer</span></div>
+            <div class="biz__bot"><span class="biz__mail" id="bizMail"></span><span>Boyolali, ID</span></div>
+            <i class="biz__shine" aria-hidden="true"></i>
+          </div>
+        </div>
+
+        <div class="contact__cta reveal">
+          <button type="button" class="btn btn--ghost" id="mailCopy" aria-label="Salin alamat email"><span id="mailCopyTxt"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg></button>
+          <button type="button" class="btn btn--primary" id="openForm" aria-haspopup="dialog">Kirim pesan interaktif <span aria-hidden="true">→</span></button>
+          <a href="#" class="btn btn--ghost" data-wa="Halo Ael, saya mau ngobrol soal proyek.">WhatsApp ↗</a>
+        </div>
+        <p class="open-pill reveal"><span class="pulse-dot"></span>Terbuka untuk proyek freelance &amp; kolaborasi</p>
+
+        <div class="contact__grid">
+          <div class="info reveal">
+            <span class="info__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span>
+            <div class="info__txt"><small>Email</small><b data-contact="email"></b></div>
+            <button type="button" class="copy" data-copy="email" aria-label="Salin email">Salin</button>
+          </div>
+          <div class="info reveal">
+            <span class="info__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5Z"/></svg></span>
+            <div class="info__txt"><small>WhatsApp / Telegram</small><b data-contact="phone"></b></div>
+            <button type="button" class="copy" data-copy="phone" aria-label="Salin nomor">Salin</button>
+          </div>
+          <div class="info reveal">
+            <span class="info__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+            <div class="info__txt"><small>Lokasi</small><b>Boyolali, Jawa Tengah</b></div>
+            <button type="button" class="copy" data-copy="location" aria-label="Salin lokasi">Salin</button>
+          </div>
+        </div>
+        <div class="sk__grid reveal">
+          <a class="sk" href="https://github.com/fkhri96" target="_blank" rel="noopener"><b>GitHub</b><small>@fkhri96</small></a>
+          <a class="sk" href="https://instagram.com/ryalwaysv2" target="_blank" rel="noopener"><b>Instagram</b><small>@ryalwaysv2</small></a>
+          <a class="sk" href="https://www.tiktok.com/@ririiahhh" target="_blank" rel="noopener"><b>TikTok</b><small>@ririiahhh</small></a>
+          <a class="sk" href="https://t.me/Ririiah" target="_blank" rel="noopener"><b>Telegram</b><small>@Ririiah</small></a>
+        </div>
+
+        <!-- Komentar pengunjung (butuh comments.php) -->
+        <div class="panel cm reveal" id="comments">
+          <div class="cm__side">
+            <p class="section__kicker">Buku tamu</p>
+            <h3 class="cm__title">Kata <span class="accent">pengunjung</span><span class="cm__total" id="cmTotal"></span></h3>
+            <p class="cm__desc">Tinggalkan pesan untuk semua pengunjung.</p>
+            <form class="form" id="cmForm" novalidate>
+              <div class="field">
+                <label for="cm-name">Nama</label>
+                <input id="cm-name" type="text" maxlength="40" autocomplete="name" placeholder="Nama kamu" />
+                <span class="err" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="cm-msg">Komentar</label>
+                <textarea id="cm-msg" rows="3" maxlength="500" placeholder="Tulis komentarmu di sini..."></textarea>
+                <span class="err" aria-live="polite"></span>
+              </div>
+              <input class="cm__hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <div class="cm__row">
+                <small class="cm__count" id="cmCount">0/500</small>
+                <button type="submit" class="btn btn--primary btn--sm" id="cmSend">Kirim komentar</button>
+              </div>
+              <p class="cm__status" id="cmStatus" role="status"></p>
+            </form>
+          </div>
+          <div class="cm__scroll" tabindex="0" aria-label="Daftar komentar">
+            <article class="cm__item cm__item--pin">
+              <div class="cm__ava" aria-hidden="true">A</div>
+              <div class="cm__body">
+                <div class="cm__meta"><b>Ael</b><span class="cm__admin">Admin</span><span class="cm__pin">📌 Disematkan</span></div>
+                <p>Terima kasih sudah berkunjung! Kalau ada pertanyaan, tulis di sini atau hubungi saya lewat form di atas.</p>
+              </div>
+            </article>
+            <div class="cm__list" id="cmList" aria-live="polite"></div>
+            <div class="center"><button type="button" class="btn btn--ghost btn--sm" id="cmMore" hidden>Muat lebih banyak</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <nav class="footer__links" aria-label="Sosial media">
+        <a href="https://github.com/fkhri96" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://instagram.com/ryalwaysv2" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@ririiahhh" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://t.me/Ririiah" target="_blank" rel="noopener">Telegram</a>
+      </nav>
+      <span class="footer__mid"><span class="pulse-dot"></span>Terbuka untuk proyek &amp; kolaborasi</span>
+      <span>© <span id="year">2026</span> <b>Alhady Fakhri Algayansyah</b> · <a href="#home">Ke atas ↑</a></span>
+    </div>
+  </footer>
+
+  <!-- ============ DETAIL PROYEK ============ -->
+  <div class="modal pm" id="projModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" hidden>
+    <div class="modal__box pm__box">
+      <div class="modal__top">
+        <span class="modal__crumb" id="pmCrumb">Studi kasus</span>
+        <div class="modal__tools">
+          <button type="button" class="modal__btn" id="pmPrev" aria-label="Proyek sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+          <button type="button" class="modal__btn" id="pmNext" aria-label="Proyek berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+          <button type="button" class="modal__btn" data-close aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+      </div>
+      <div class="pm__grid">
+        <div class="pm__mediacol">
+          <div class="pm__media" id="pmMedia"></div>
+          <p class="pm__cap" id="pmShotCap" hidden></p>
+          <div class="pm__shots" id="pmShots" role="group" aria-label="Galeri gambar proyek" hidden></div>
+        </div>
+        <div class="pm__info">
+          <span class="pm__kind" id="pmKind"></span>
+          <h3 class="pm__title" id="pmTitle"></h3>
+          <p class="pm__desc" id="pmDesc"></p>
+          <p class="pm__k">Teknologi</p>
+          <ul class="chips" id="pmChips"></ul>
+          <div class="pm__links" id="pmLinks"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ VIEWER SERTIFIKAT ============ -->
+  <div class="modal cv" id="credModal" role="dialog" aria-modal="true" aria-labelledby="cvTitle" hidden>
+    <div class="modal__box cv__box">
+      <div class="modal__top">
+        <span class="modal__crumb" id="cvCrumb">01 / 06</span>
+        <div class="modal__tools">
+          <button type="button" class="modal__btn" id="cvZoom" aria-label="Perbesar gambar" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg></button>
+          <button type="button" class="modal__btn" id="cvPrev" aria-label="Sertifikat sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button type="button" class="modal__btn" id="cvNext" aria-label="Sertifikat berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+          <button type="button" class="modal__btn" data-close aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+      </div>
+      <div class="cv__stage" id="cvStage"></div>
+      <div class="cv__info">
+        <div><p class="cv__meta" id="cvMeta"></p><h3 class="cv__title" id="cvTitle"></h3><p class="cv__desc" id="cvDesc"></p></div>
+        <a class="cv__verify" id="cvVerify" href="#" target="_blank" rel="noopener" hidden>Verifikasi sertifikat <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="cv__pages" id="cvPages" role="group" aria-label="Pilih sertifikat"></div>
+    </div>
+  </div>
+
+  <!-- ============ DETAIL TEKNOLOGI ============ -->
+  <div class="modal tm" id="techModal" role="dialog" aria-modal="true" aria-labelledby="tmTitle" hidden>
+    <div class="modal__box tm__box">
+      <div class="modal__top">
+        <span class="modal__crumb" id="tmCrumb">Teknologi</span>
+        <div class="modal__tools"><button type="button" class="modal__btn" data-close aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+      </div>
+      <div class="tm__head"><span class="tm__ico" id="tmIco"></span><h3 class="tm__title" id="tmTitle"></h3></div>
+      <p class="tm__desc" id="tmDesc"></p>
+      <p class="pm__k" id="tmListK">Proyek yang memakainya</p>
+      <div class="tm__list" id="tmList"></div>
+    </div>
+  </div>
+
+  <!-- ============ FORM PESAN (modal) ============ -->
+  <div class="modal fm" id="formModal" role="dialog" aria-modal="true" aria-labelledby="fmTitle" hidden>
+    <div class="modal__box fm__box">
+      <div class="fm__side">
+        <p class="section__kicker">Pesan baru</p>
+        <h3 class="fm__title" id="fmTitle">Mulai <span class="accent">percakapan</span></h3>
+        <p>Ceritakan ide atau kebutuhanmu. Setelah dikirim, WhatsApp terbuka dengan pesan yang sudah terisi.</p>
+        <ul class="fm__list">
+          <li><small>Email</small><b data-contact-2="email"></b></li>
+          <li><small>WhatsApp / Telegram</small><b data-contact-2="phone"></b></li>
+          <li><small>Lokasi</small><b>Boyolali, Jawa Tengah</b></li>
+        </ul>
+      </div>
+      <form class="form" id="contactForm" novalidate>
+        <div class="form__row">
+          <div class="field">
+            <label for="f-name">Nama</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Nama kamu" required />
+            <small class="err"></small>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required />
+            <small class="err"></small>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-topic">Layanan / topik</label>
+          <select id="f-topic" name="topic" required>
+            <option value="" disabled selected>Pilih topik…</option>
+            <option>Website &amp; Sistem Informasi</option>
+            <option>Bot Otomatisasi &amp; Integrasi API</option>
+            <option>Kartu Ucapan</option>
+            <option>Top Up Game</option>
+            <option>Jual Beli Akun Game</option>
+            <option>Kolaborasi Proyek</option>
+            <option>Lainnya</option>
+          </select>
+          <small class="err"></small>
+        </div>
+        <div class="field">
+          <label for="f-msg">Pesan</label>
+          <textarea id="f-msg" name="message" rows="5" placeholder="Ceritakan kebutuhan proyekmu…" required></textarea>
+          <small class="err"></small>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">
+          Kirim pesan via WhatsApp
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7Z"/></svg>
+        </button>
+      </form>
+      <button type="button" class="modal__btn fm__close" data-close aria-label="Tutup form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </div>
+
+  <!-- ============ PRATINJAU GAMBAR (ZOOM) ============ -->
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Pratinjau gambar" hidden>
+    <div class="lb__top">
+      <span class="lb__title" id="lbTitle"></span>
+      <div class="lb__tools">
+        <button type="button" class="lb__btn" id="lbOut" aria-label="Perkecil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <output class="lb__pct" id="lbPct">100%</output>
+        <button type="button" class="lb__btn" id="lbIn" aria-label="Perbesar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button type="button" class="lb__btn lb__btn--txt" id="lbReset">Reset</button>
+        <button type="button" class="lb__btn" id="lbClose" aria-label="Tutup pratinjau"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+    </div>
+    <div class="lb__view" id="lbView"><div class="lb__content" id="lbContent"></div></div>
+    <p class="lb__hint">Scroll atau cubit untuk zoom · seret untuk menggeser · klik dua kali untuk memperbesar</p>
+  </div>
+
+  <!-- label yang mengikuti kursor di atas kartu proyek -->
+  <div class="cursor-pill" id="cursorPill" aria-hidden="true">Lihat detail <span>↗</span></div>
+
+  <a href="#home" class="to-top" id="toTop" aria-label="Kembali ke atas">↑</a>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js?v=20261226t"></script>
+</body>
+</html>
