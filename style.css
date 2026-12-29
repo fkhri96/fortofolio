@@ -1,7 +1,7 @@
 /* =========================================================
    Ael · Back-End Web Developer portfolio
    Gaya: tema ungu (gelap) & merah (terang), asap fluida interaktif,
-   susunan & animasi ala portofolio editorial: preloader kata berganti, kartu potret graphite,
+   susunan & animasi ala portofolio editorial: preloader huruf "Portofolio" dan tombol logo, kartu potret graphite,
    garis cahaya antar bagian, kartu proyek miring 3D, daftar layanan akordeon, kartu bertumpuk,
    gramofon, kartu ID putih bertali, dock navigasi di HP.
    ========================================================= */
@@ -45,7 +45,7 @@
   --footer-bg: rgba(6, 3, 11, .7);
   --shadow: rgba(0, 0, 0, .8);
   --glow: rgba(192, 107, 255, .38);
-  --pre-1: #170b26;
+  --pre-1: rgba(122, 40, 205, .4);
   --pre-2: #050209;
   --tile-bg: rgba(18, 8, 32, .9);
   --grain: .06;
@@ -98,7 +98,7 @@
   --footer-bg: rgba(255, 255, 255, .72);
   --shadow: rgba(90, 14, 26, .2);
   --glow: rgba(220, 31, 60, .22);
-  --pre-1: #ffffff;
+  --pre-1: rgba(220, 31, 60, .17);
   --pre-2: #fbe4e0;
   --tile-bg: rgba(255, 255, 255, .92);
   --grain: .035;
@@ -174,27 +174,82 @@ main { position: relative; z-index: 1; overflow-x: clip; }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* ---------- Preloader: kata berganti di tengah (blur), hitungan 000-100 di pojok kanan bawah ---------- */
+/* ---------- Preloader: "Portofolio" disusun huruf per huruf, dikelilingi tombol keyboard berlogo ----------
+   Animasi masuk menunggu kelas .go (font sudah siap). Kelas .done = keluar: script.js memperbesar kata sampai
+   kamera "masuk" lewat lubang huruf o. */
 .preloader {
   position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; overflow: hidden;
-  background: radial-gradient(60% 60% at 50% 50%, var(--pre-1), var(--pre-2) 75%);
-  transition: clip-path 1s var(--ease) .15s, visibility 0s linear 1.2s;
-  clip-path: inset(0 0 0 0);
+  background: radial-gradient(ellipse 58% 52% at 50% 49%, var(--pre-1), transparent 100%) var(--pre-2);
 }
-.preloader.done { clip-path: inset(0 0 100% 0); visibility: hidden; }
-.pre__top { position: absolute; top: 24px; left: 28px; right: 28px; display: flex; justify-content: space-between; font-family: var(--mono); font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--dim); }
-.pre__word { position: relative; width: 100%; height: 1.3em; font-family: 'Instrument Serif', 'Times New Roman', serif; font-style: italic; font-size: clamp(2.8rem, 8vw, 5.6rem); line-height: 1.25; color: var(--text); }
-.pre__w { position: absolute; left: 50%; top: 0; translate: -50% 0; white-space: nowrap; will-change: filter, opacity, transform; }
-.pre__w .pre__sans { font-family: var(--font); font-style: normal; font-weight: 800; font-size: .82em; letter-spacing: -.045em; }
-.pre__w .pre__serif { margin-left: .04em; color: var(--accent); text-shadow: 0 0 26px rgba(var(--a-rgb), .5); }
-.pre__bottom { position: absolute; left: 28px; right: 28px; bottom: 26px; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
-.pre__log { display: flex; flex-direction: column; gap: 6px; font-family: var(--mono); font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
-.pre__log small { font-size: .7rem; letter-spacing: .04em; text-transform: none; color: var(--dim); }
-.pre__count { font-weight: 300; font-size: clamp(4.2rem, 13vw, 9.5rem); line-height: .78; letter-spacing: -.06em; font-variant-numeric: tabular-nums; color: var(--text); }
-.pre__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(var(--a3-rgb), .1); }
-.pre__bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent-2), var(--accent-3)); box-shadow: 0 0 12px var(--accent); }
-.pre__word, .pre__bottom, .pre__top { transition: opacity .4s, transform .6s var(--ease); }
-.preloader.done .pre__word, .preloader.done .pre__bottom, .preloader.done .pre__top { opacity: 0; transform: translateY(-30px); }
+.preloader.done { pointer-events: none; }
+.pre__center { display: grid; justify-items: center; }
+.pre__welcome { display: flex; align-items: center; gap: 16px; font-family: var(--mono); font-size: clamp(.72rem, 1vw, .86rem); letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
+.pre__welcome span { margin-right: -.3em; opacity: 0; }
+.pre__welcome i { width: clamp(28px, 6vw, 84px); height: 1px; background: var(--line-2); transform: scaleX(0); }
+.pre__welcome i:first-child { transform-origin: 100% 50%; }
+.pre__welcome i:last-child { transform-origin: 0 50%; }
+.pre__year { margin: 6px -.3em 0 0; font-family: var(--mono); font-weight: 500; font-size: clamp(.76rem, 1.05vw, .92rem); letter-spacing: .3em; color: var(--accent-3); opacity: 0; }
+.pre__word { margin-top: .06em; font-size: clamp(3.4rem, 17vw, 9.4rem); line-height: 1.15; white-space: nowrap; color: var(--text); }
+.pre__l { display: inline-block; font-weight: 800; letter-spacing: -.03em; opacity: 0; }
+.pre__l:nth-child(4) { margin-left: .025em; }
+.pre__l--i { font-family: 'Instrument Serif', 'Times New Roman', serif; font-style: italic; font-weight: 400; font-size: 1.14em; letter-spacing: -.01em; color: var(--accent); text-shadow: 0 0 .3em rgba(var(--a-rgb), .4); }
+.pre__bar { position: absolute; left: 50%; bottom: clamp(36px, 7vh, 64px); translate: -50% 0; width: min(220px, 46vw); height: 3px; border-radius: 3px; overflow: hidden; background: rgba(var(--a3-rgb), .16); }
+.pre__bar span { display: block; height: 100%; border-radius: inherit; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
+
+.preloader.go .pre__l { animation: preLetter .9s cubic-bezier(.2, 1.12, .3, 1) calc(.2s + var(--i) * 75ms) both; }
+.preloader.go .pre__welcome span { animation: preFade .6s var(--ease) 1.25s both; }
+.preloader.go .pre__welcome i { animation: preLine .7s var(--ease) 1.35s both; }
+.preloader.go .pre__year { animation: preFade .6s var(--ease) 1.45s both; }
+@keyframes preLetter {
+  from { opacity: 0; transform: perspective(700px) translate3d(var(--x), var(--y), 160px) rotate(var(--r)) rotateX(50deg); filter: blur(8px); }
+  45% { opacity: 1; filter: blur(0); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+/* tiap huruf yang mendarat menekan satu tombol: --a dan --b = urutan huruf yang menekannya */
+.preloader.go .cap__key { animation: prePress .28s ease-out calc(.56s + var(--a) * 75ms), prePress .28s ease-out calc(.56s + var(--b) * 75ms); }
+@keyframes prePress { 40% { transform: translateY(10%); } }
+@keyframes preFade { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+@keyframes preLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* tombol keyboard: .cap posisi + geser ikut kursor, .cap__in kaki tombol, .cap__key permukaan yang bisa tertekan */
+.cap { position: absolute; left: var(--l); top: var(--t); width: clamp(54px, 6.2vw, 92px); aspect-ratio: 1; rotate: var(--rot); translate: calc(-50% + var(--mx, 0) * var(--z) * 1px) calc(-50% + var(--my, 0) * var(--z) * 1px); transition: translate .5s var(--ease-out); }
+.cap__in { position: absolute; inset: 0; border-radius: 25%; background: linear-gradient(180deg, var(--c1), var(--c2) 55%); box-shadow: 0 1.1em 1.6em -.6em var(--shadow); opacity: 0; }
+.cap__key { position: absolute; inset: 4% 7% 15%; display: grid; place-items: center; border-radius: 24%; color: var(--cg); background: linear-gradient(155deg, var(--c0), var(--c1)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .38), inset 0 -2px 5px rgba(0, 0, 0, .16); }
+.cap__key svg { width: 54%; height: 54%; fill: currentColor; }
+.preloader.go .cap__in { animation: preCap .7s cubic-bezier(.2, 1.35, .35, 1) calc(var(--n) * 85ms) both; }
+@keyframes preCap { from { opacity: 0; transform: translateY(46px) rotate(-14deg) scale(.5); } 50% { opacity: 1; } to { opacity: 1; transform: none; } }
+.cap--js { --l: 12%; --t: 17%; --rot: -9deg; --z: 16; --n: 0; --a: 0; --b: 6; --c0: #fbe84a; --c1: #f0d616; --c2: #a58d00; --cg: #1c1800; }
+.cap--react { --l: 88%; --t: 20%; --rot: 8deg; --z: 11; --n: 1; --a: 2; --b: 7; --c0: #2f444d; --c1: #1d2c33; --c2: #0c1418; --cg: #61dafb; }
+.cap--laravel { --l: 16%; --t: 80%; --rot: 10deg; --z: 13; --n: 2; --a: 3; --b: 9; --c0: #ff6152; --c1: #f03a2b; --c2: #9c1a10; --cg: #fff; }
+.cap--php { --l: 85%; --t: 78%; --rot: -9deg; --z: 17; --n: 3; --a: 1; --b: 8; --c0: #9398d6; --c1: #757bbd; --c2: #44488a; --cg: #fff; }
+.cap--node { --l: 34%; --t: 89%; --rot: -6deg; --z: 9; --n: 4; --a: 5; --b: 9; --c0: #63b05b; --c1: #44893e; --c2: #24541f; --cg: #fff; }
+.cap--mysql { --l: 65%; --t: 11%; --rot: 6deg; --z: 9; --n: 5; --a: 4; --b: 8; --c0: #2a95c2; --c1: #0f7099; --c2: #06415b; --cg: #fff; }
+.cap--php svg { width: 64%; }
+.cap--react svg { width: 60%; height: 60%; }
+
+.preloader.done .pre__word { will-change: transform, opacity; }
+@media (max-width: 640px) {
+  .cap--js { --l: 15%; --t: 14%; }
+  .cap--mysql { --l: 52%; --t: 24%; }
+  .cap--react { --l: 84%; --t: 13%; }
+  .cap--laravel { --l: 17%; --t: 74%; }
+  .cap--node { --l: 47%; --t: 82%; }
+  .cap--php { --l: 82%; --t: 71%; }
+}
+/* HP mendatar: layar pendek, jadi kata dan tombolnya mengecil supaya tidak bertabrakan */
+@media (max-height: 520px) {
+  .pre__word { font-size: min(17vw, 25vh); }
+  .pre__year { margin-top: 2px; }
+  .cap { width: 46px; }
+  .cap--laravel { --l: 10%; }
+  .cap--node { --l: 27%; --t: 86%; }
+  .cap--php { --l: 90%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .preloader { transition: opacity .2s !important; }
+  .preloader.go :is(.pre__l, .pre__welcome span, .pre__welcome i, .pre__year, .cap__in, .cap__key) { animation: none; opacity: 1; transform: none; }
+  .preloader.done { opacity: 0; }
+}
 
 /* ---------- Garis progres scroll ---------- */
 .scroll-progress { position: fixed; left: 0; right: 0; top: 0; z-index: 120; height: 3px; pointer-events: none; }
@@ -748,7 +803,7 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 .copy { flex: none; padding: 7px 13px; border-radius: 10px; border: 1px solid var(--line-2); background: transparent; font-size: .78rem; font-weight: 600; color: var(--muted); transition: all .2s; }
 .copy:hover { border-color: var(--accent); color: var(--accent-3); }
 .copy.copied { background: var(--accent); color: var(--ink); border-color: var(--accent); }
-.sk__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 56px; }
+.sk__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 56px; }
 .sk { display: flex; flex-direction: column; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); transition: border-color .25s, transform .25s var(--ease); }
 .sk b { font-size: .92rem; }
 .sk small { font-size: .78rem; color: var(--muted); }
@@ -1276,6 +1331,7 @@ body.modal-open { overflow: hidden; }
   .pm__grid, .fm__box { grid-template-columns: 1fr; }
   .xrow__inner { grid-template-columns: 1fr; gap: 24px; padding-left: 8px; }
   .sk__grid { grid-template-columns: repeat(2, 1fr); }
+  .sk:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
 /* HP: menu jadi dock mengambang di bawah layar */
@@ -1328,8 +1384,6 @@ body.modal-open { overflow: hidden; }
   .cm { padding: 20px; }
   .info { flex-wrap: wrap; }
   .contact__cta .btn { flex: 1 1 100%; }
-  .pre__top { left: 18px; right: 18px; }
-  .pre__bottom { left: 18px; right: 18px; bottom: 22px; }
   .modal { padding: 10px; }
   .modal__box { padding: 16px; border-radius: 22px; max-height: calc(100dvh - 20px); }
   .fm__box { padding: 24px 18px; gap: 20px; }

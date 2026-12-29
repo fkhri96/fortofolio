@@ -165,54 +165,101 @@ $$('.profile-reveal__img--base').forEach(img => {
   });
 })();
 
-/* ---------- Preloader: kata berganti di tengah (blur), hitungan 000-100, ditahan di 90 sampai halaman selesai dimuat ---------- */
+/* ---------- Preloader: huruf "Portofolio" berdatangan, tiap huruf menekan satu tombol logo, garis progres ditahan di 90%
+   sampai halaman selesai dimuat, lalu kamera masuk lewat lubang huruf "o" ke halaman utama ---------- */
 (function preloader() {
-  const pre = $('#preloader'), num = $('#preNum'), bar = $('#preBar'), log = $('#preLog'), word = $('#preWord');
-  const logs = ['booting server…', 'connecting database…', 'running migrations…', 'compiling views…', 'ready ✓'];
-  const WORDS = ['Build', 'Code', 'Deploy', '<span class="pre__sans">Port</span><span class="pre__serif">folio</span>'];
-  const MIN = reduceMotion ? 250 : 2600, t0 = performance.now();
-  let shown = null;
-  const swap = html => {
-    const el = document.createElement('span');
-    el.className = 'pre__w'; el.innerHTML = html; word.appendChild(el);
-    if (!reduceMotion && el.animate) {
-      el.animate([{ opacity: 0, filter: 'blur(14px)', transform: 'translateY(26px) scale(.96)' }, { opacity: 1, filter: 'blur(0px)', transform: 'none' }],
-        { duration: 640, easing: 'cubic-bezier(.16, 1, .3, 1)', fill: 'both' });
-      if (shown) {
-        const old = shown;
-        old.animate([{ opacity: 1, filter: 'blur(0px)', transform: 'none' }, { opacity: 0, filter: 'blur(14px)', transform: 'translateY(-26px) scale(1.04)' }],
-          { duration: 420, easing: 'cubic-bezier(.5, 0, .75, 0)', fill: 'forwards' }).onfinish = () => old.remove();
-      }
-    } else if (shown) shown.remove();
-    shown = el;
-  };
-  if (reduceMotion) swap(WORDS[WORDS.length - 1]);
-  else WORDS.forEach((w, i) => setTimeout(() => swap(w), 100 + i * 560));
-
-  let loaded = document.readyState === 'complete', loadedAt = loaded ? t0 : 0, ended = false;
+  const pre = $('#preloader'), bar = $('#preBar'), word = $('#preWord');
+  const letters = $$('.pre__l', word), caps = $$('.cap', pre);
+  const MIN = reduceMotion ? 250 : 2700;
+  let t0 = 0, loaded = document.readyState === 'complete', loadedAt = 0, ended = false, armed = false;
   const markLoaded = () => { if (!loaded) { loaded = true; loadedAt = performance.now(); } };
   window.addEventListener('load', markLoaded);
   setTimeout(markLoaded, 6000);   // jangan menunggu selamanya kalau ada gambar yang lambat
+
+  // tombol logo bergeser sedikit mengikuti kursor
+  const tilt = e => {
+    pre.style.setProperty('--mx', (e.clientX / innerWidth * 2 - 1).toFixed(3));
+    pre.style.setProperty('--my', (e.clientY / innerHeight * 2 - 1).toFixed(3));
+  };
+  if (!reduceMotion && !isTouch) window.addEventListener('pointermove', tilt, { passive: true });
+
   // berbasis waktu (bukan per frame), jadi tetap selesai tepat waktu walau browser sedang sibuk
   const step = () => {
     if (ended) return;
+    if (!t0 && !(t0 = window.introAt || 0)) return;   // introAt diisi script kecil di index.html saat font siap
     const now = performance.now(), t = Math.min(1, (now - t0) / MIN);
+    // semua huruf sudah mendarat: pasang potongan yang lubangnya masih di luar layar, supaya GPU siap sebelum lubang "o" dibuka
+    if (!armed && !reduceMotion && t >= .72) { armed = true; pre.style.clipPath = 'path(evenodd, "M0 0H9999V9999H0ZM-90 -90a20 24 0 1 0 40 0a20 24 0 1 0 -40 0Z")'; }
     let p = 1 - Math.pow(1 - t, 2.2);
     if (!loaded) p = Math.min(p, .9);
     else if (loadedAt > t0 + MIN * .9) p = Math.min(1, .9 + (now - loadedAt) / 400 * .1);
-    const v = Math.round(p * 100);
-    num.textContent = String(v).padStart(3, '0'); bar.style.width = v + '%';
-    log.textContent = logs[Math.min(logs.length - 1, Math.floor(p * (logs.length - 1) + .001))];
-    if (v >= 100) { ended = true; setTimeout(finish, 260); return; }
-    requestAnimationFrame(step);
+    bar.style.transform = `scaleX(${p.toFixed(4)})`;
+    if (p >= .999) {
+      ended = true;
+      if (!reduceMotion) $$('.cap__key', pre).forEach(k => k.animate([{ transform: 'none' }, { transform: 'translateY(10%)', offset: .4 }, { transform: 'none' }], { duration: 280, easing: 'ease-out' }));
+      setTimeout(finish, reduceMotion ? 0 : 200);
+    }
   };
-  requestAnimationFrame(step);
+  (function frame() { step(); if (!ended) requestAnimationFrame(frame); })();
   const backup = setInterval(() => { if (ended) clearInterval(backup); else step(); }, 120);
-  function finish() {
-    pre.classList.add('done');
-    document.body.classList.remove('is-loading');
-    $$('.hero .reveal').forEach((el, i) => { el.style.setProperty('--d', `${.15 + i * .07}s`); el.classList.add('in'); });
+
+  let closed = false;
+  const close = () => {
+    if (closed) return;
+    closed = true;
+    window.removeEventListener('pointermove', tilt);
+    pre.remove();
     document.dispatchEvent(new Event('portfolio:ready'));
+  };
+  function finish() {
+    document.body.classList.remove('is-loading');
+    pre.classList.add('done');
+    $$('.hero .reveal').forEach((el, i) => { el.style.setProperty('--d', `${(reduceMotion ? .1 : .5) + i * .07}s`); el.classList.add('in'); });
+    if (reduceMotion) { setTimeout(close, 220); return; }
+    try { enter(); } catch (e) { close(); }
+    setTimeout(close, 2200);   // cadangan kalau tab sedang tidak terlihat (requestAnimationFrame berhenti)
+  }
+
+  // letak dan ukuran lubang huruf "o" pertama, dibaca dari bentuk fontnya
+  function hole() {
+    const o = letters[1], cs = getComputedStyle(o), k = parseFloat(cs.fontSize) / 200;
+    const mark = document.createElement('i'); mark.style.cssText = 'display:inline-block;width:0;height:0';
+    o.append(mark);
+    const base = mark.getBoundingClientRect().bottom, left = o.getBoundingClientRect().left;
+    mark.remove();
+    const c = document.createElement('canvas'); c.width = c.height = 320;
+    const x = c.getContext('2d', { willReadFrequently: true });
+    x.font = `${cs.fontWeight} 200px ${cs.fontFamily}`;
+    x.fillText('o', 80, 250);
+    const m = x.measureText('o'), px = x.getImageData(0, 0, 320, 320).data;
+    const cx = Math.round(80 + (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2);
+    const cy = Math.round(250 - (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+    const run = (dx, dy) => { let n = 0; while (n < 90 && px[((cy + dy * n) * 320 + cx + dx * n) * 4 + 3] < 128) n++; return n; };
+    const rx = (run(1, 0) + run(-1, 0)) / 2, ry = (run(0, 1) + run(0, -1)) / 2, ok = rx > 4 && ry > 4 && rx < 80 && ry < 80;
+    return { x: left + (cx - 80) * k, y: base - (250 - cy) * k, rx: (ok ? rx : 26) * k, ry: (ok ? ry : 26) * k };
+  }
+
+  function enter() {
+    const W = innerWidth, H = innerHeight, h = hole(), w = word.getBoundingClientRect(), D = 1150;
+    const end = Math.hypot(Math.max(h.x, W - h.x), Math.max(h.y, H - h.y)) / Math.min(h.rx, h.ry) * 1.06;
+    word.style.transformOrigin = `${h.x - w.left}px ${h.y - w.top}px`;
+    $$('.pre__welcome, .pre__year, .pre__bar', pre).forEach(el => el.animate({ opacity: 0 }, { duration: 260, fill: 'forwards' }));
+    // tombol logo melesat keluar melewati kamera
+    caps.forEach(c => {
+      const r = c.getBoundingClientRect(), dx = r.left + r.width / 2 - h.x, dy = r.top + r.height / 2 - h.y;
+      c.animate([{ transform: 'none', opacity: 1 }, { opacity: 1, offset: .55 }, { transform: `rotate(calc(var(--rot) * -1)) translate(${dx * .9}px, ${dy * .9}px) rotate(var(--rot)) scale(2.6)`, opacity: 0 }],
+        { duration: 720, easing: 'cubic-bezier(.6, 0, .85, .35)', fill: 'forwards' });
+    });
+    const s = performance.now();
+    (function frame() {
+      if (closed) return;
+      const t = Math.min(1, (performance.now() - s) / D), e = t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2;
+      const z = Math.pow(end, e), open = Math.min(1, t / .14), a = h.rx * z * open * 1.02, b = h.ry * z * open * 1.02, fade = clamp(1 - (z - 3) / 8, 0, 1);
+      word.style.transform = `scale(${z})`; word.style.opacity = fade;
+      if (!fade) word.style.visibility = 'hidden';
+      pre.style.clipPath = `path(evenodd, "M0 0H${W}V${H}H0ZM${h.x - a} ${h.y}a${a} ${b} 0 1 0 ${2 * a} 0a${a} ${b} 0 1 0 ${-2 * a} 0Z")`;
+      if (t < 1) requestAnimationFrame(frame); else close();
+    })();
   }
 })();
 
