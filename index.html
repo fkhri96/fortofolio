@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css?v=20261230d" />
-  <link rel="preload" href="script.js?v=20261230d" as="script" />
+  <link rel="preload" href="script.js?v=20261230e" as="script" />
 </head>
 <body class="is-loading">
   <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
@@ -1274,7 +1274,7 @@
           <a class="sk" href="https://t.me/Ririiah" target="_blank" rel="noopener"><b>Telegram</b><small>@Ririiah</small></a>
         </div>
 
-        <!-- Komentar pengunjung (butuh comments.php) -->
+        <!-- Komentar pengunjung (api/comments.js di Vercel, comments.php di hosting PHP) -->
         <div class="panel cm reveal" id="comments">
           <div class="cm__side">
             <p class="section__kicker">Buku tamu</p>
@@ -1475,7 +1475,7 @@
       var sudah = false;
       function muat() {
         if (sudah) return; sudah = true;
-        var s = document.createElement('script'); s.src = 'script.js?v=20261230d'; document.body.appendChild(s);
+        var s = document.createElement('script'); s.src = 'script.js?v=20261230e'; document.body.appendChild(s);
       }
       (function tunggu() { window.introAt ? requestAnimationFrame(function () { requestAnimationFrame(muat); }) : setTimeout(tunggu, 16); })();
       setTimeout(muat, 1000);

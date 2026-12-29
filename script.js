@@ -10,7 +10,7 @@ const CONFIG = {
   telegram: 'Ririiah',                // username Telegram tanpa @
   phoneLabel: '+62 895-2902-6711 / @Ririiah',
   location: 'Boyolali, Jawa Tengah',
-  commentsApi: 'comments.php',        // kosongkan untuk menyembunyikan buku tamu
+  commentsApi: ['api/comments', 'comments.php'],   // buku tamu: versi Vercel, lalu versi PHP; dipakai yang pertama menjawab. Kosongkan [] untuk menyembunyikan
   github: {
     user: 'fkhri96',                  // semua repo publik akun ini tampil di bagian Work (fork dan repo kosong dilewati)
     collabs: [],                      // repo publik milik orang lain yang kamu ikut kerjakan
@@ -2816,11 +2816,12 @@ $('#openForm') && $('#openForm').addEventListener('click', e => modal.show($('#f
   });
 })();
 
-/* ---------- Buku tamu / komentar (butuh comments.php di hosting PHP) ---------- */
+/* ---------- Buku tamu / komentar (api/comments.js di Vercel, comments.php di hosting PHP) ---------- */
 (function comments() {
-  const sec = $('#comments'), api = CONFIG.commentsApi;
+  const sec = $('#comments');
+  let api = '';   // alamat yang menjawab, dicari saat pertama memuat
   if (!sec) return;
-  if (!api) { sec.hidden = true; return; }
+  if (!CONFIG.commentsApi.length) { sec.hidden = true; return; }
   const form = $('#cmForm'), list = $('#cmList'), more = $('#cmMore'), total = $('#cmTotal');
   const status = $('#cmStatus'), send = $('#cmSend'), count = $('#cmCount');
   const nameEl = $('#cm-name'), msgEl = $('#cm-msg');
@@ -2852,10 +2853,16 @@ $('#openForm') && $('#openForm').addEventListener('click', e => modal.show($('#f
     if (busy) return; busy = true; more.hidden = true;
     if (reset) offset = 0;
     try {
-      const r = await fetch(`${api}?limit=${PAGE}&offset=${offset}`, { headers: { Accept: 'application/json' } });
-      if (r.status === 403 || r.status === 404) { sec.hidden = true; return; }   // hosting tanpa PHP (misalnya Vercel): buku tamu disembunyikan
-      if (!r.ok) throw new Error(r.status);
-      const d = await r.json();
+      let d = null, gone = true;   // gone: tidak ada satu pun yang tersedia di hosting ini
+      for (const url of api ? [api] : CONFIG.commentsApi) {
+        const r = await fetch(`${url}?limit=${PAGE}&offset=${offset}`, { headers: { Accept: 'application/json' } });
+        const j = /json/.test(r.headers.get('content-type') || '') ? await r.json().catch(() => null) : null;
+        if (r.ok && j && Array.isArray(j.items)) { api = url; d = j; break; }
+        if (j && j.setup) console.warn('Buku tamu:', j.error);
+        else if (!r.ok && r.status !== 403 && r.status !== 404) gone = false;   // ada, tapi sedang bermasalah
+      }
+      if (!d && gone) { sec.hidden = true; return; }
+      if (!d) throw new Error('tidak ada jawaban');
       if (reset) list.replaceChildren();
       d.items.forEach(c => list.append(item(c)));
       offset += d.items.length;
@@ -2863,7 +2870,7 @@ $('#openForm') && $('#openForm').addEventListener('click', e => modal.show($('#f
       more.hidden = offset >= d.total;
       if (!d.total) showEmpty('Belum ada komentar. Jadilah yang pertama menulis.');
     } catch (err) {
-      console.warn('Komentar: gagal memuat dari', api, err);
+      console.warn('Komentar: gagal memuat', err);
       if (reset || !list.children.length) showEmpty('Komentar belum bisa dimuat sekarang. Coba lagi sebentar lagi.', true);
     } finally { busy = false; }
   }
@@ -2881,7 +2888,7 @@ $('#openForm') && $('#openForm').addEventListener('click', e => modal.show($('#f
     if (bad1 || bad2) return;
     send.disabled = true; status.textContent = 'Mengirim komentar...';
     try {
-      const r = await fetch(api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, message, website: form.elements.website.value }) });
+      const r = await fetch(api || CONFIG.commentsApi[0], { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, message, website: form.elements.website.value }) });
       const d = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(d.error || 'Komentar gagal dikirim.');
       msgEl.value = ''; count.textContent = '0/500';
