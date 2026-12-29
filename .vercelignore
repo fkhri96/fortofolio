@@ -1,2 +1,3 @@
 *.php
 assets/banners
+.env*
