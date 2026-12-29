@@ -11,6 +11,11 @@ const CONFIG = {
   phoneLabel: '+62 895-2902-6711 / @Ririiah',
   location: 'Boyolali, Jawa Tengah',
   commentsApi: 'comments.php',        // kosongkan untuk menyembunyikan buku tamu
+  github: {
+    user: 'fkhri96',                  // semua repo publik akun ini tampil di bagian Work (fork dan repo kosong dilewati)
+    collabs: ['Rycuy/media-grafika'], // repo publik milik orang lain yang kamu ikut kerjakan
+    hide: ['fkhri96/fkhri96'],        // repo yang tidak perlu tampil
+  },
 };
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -1792,11 +1797,12 @@ let openWork = () => {};
   const cards = $$('.work', stage), pm = $('#projModal'), pill = $('#cursorPill');
   const pad = v => String(v).padStart(2, '0');
   const title = c => $('.work__title', c).textContent.trim();
-  cards.forEach(c => {
+  const prep = c => {
     const demo = $('[data-demo]', c), badge = $('.work__badge', c);
     if (demo && demo.dataset.demo) { badge.textContent = 'Live'; badge.classList.add('is-live'); }
     c.setAttribute('aria-label', `Lihat detail proyek ${title(c)}`);
-  });
+  };
+  cards.forEach(prep);
   const dotsEl = $('#workDots'), counter = $('#workCount');
   let list = cards.slice(), cur = 0, dragX = 0, entered = reduceMotion, dots = [];
   const buildDots = () => {
@@ -1854,10 +1860,12 @@ let openWork = () => {};
 
   // saring per kategori
   const btns = $$('#workFilter .filters__btn');
+  let filter = 'all';
+  const filtered = () => cards.filter(c => filter === 'all' || c.dataset.cat === filter);
   btns.forEach(b => b.addEventListener('click', () => {
-    const f = b.dataset.f;
+    filter = b.dataset.f;
     btns.forEach(x => { const on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', String(on)); });
-    list = cards.filter(c => f === 'all' || c.dataset.cat === f);
+    list = filtered();
     cur = 0; buildDots(); layout();
   }));
 
@@ -1874,7 +1882,7 @@ let openWork = () => {};
     pon = on; pill.classList.toggle('show', on);
     if (on && !praf) praf = requestAnimationFrame(pillLoop);
   };
-  cards.forEach(c => {
+  const bind = c => {
     c.addEventListener('pointermove', e => {
       if (e.pointerType !== 'mouse' || stage.classList.contains('is-drag')) return;
       const on = c.classList.contains('is-active');
@@ -1898,7 +1906,8 @@ let openWork = () => {};
       else { const i = list.indexOf(c); if (i >= 0) go(i); }
     });
     c.addEventListener('keydown', e => { if (e.target === c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openWork(cards.indexOf(c), c); } });
-  });
+  };
+  cards.forEach(bind);
 
   // geser dengan mouse / jari
   let sx = 0, sy = 0, down = false, moved = false, pid = null;
@@ -1988,8 +1997,115 @@ let openWork = () => {};
     if (e.key === 'ArrowLeft') fill(mcur - 1);
     if (e.key === 'ArrowRight') fill(mcur + 1);
   });
-  $$('[data-open-work]').forEach(b => b.addEventListener('click', () => openWork(+b.dataset.openWork, b)));
+  $$('[data-open-work]').forEach(b => {
+    const c = cards[+b.dataset.openWork];
+    b.addEventListener('click', () => { const i = cards.indexOf(c); if (i >= 0) openWork(i, b); else toast('Proyek ini sudah tidak ada di GitHub saya.'); });
+  });
+
+  // daftar proyek mengikuti GitHub; kalau GitHub tidak bisa dihubungi, kartu di index.html tetap tampil
+  githubRepos(CONFIG.github).then(repos => {
+    if (!repos) return;
+    const left = new Map(repos.map(r => [r.full_name.toLowerCase(), r])), shown = list[cur];
+    cards.slice().forEach(c => {
+      const key = (c.dataset.repo || '').toLowerCase(), r = left.get(key);
+      if (!key) return;
+      left.delete(key);
+      if (!r) { cards.splice(cards.indexOf(c), 1); c.remove(); return; }
+      if (r.homepage) setDemo(c, r.homepage);
+      prep(c);
+    });
+    const hide = CONFIG.github.hide.map(n => n.toLowerCase());
+    [...left].filter(([k, r]) => !r.fork && r.size > 0 && !hide.includes(k)).forEach(([, r]) => {
+      const c = repoCard(r, CONFIG.github.user);
+      cards.push(c); stage.append(c); prep(c); bind(c);
+    });
+    cards.forEach((c, i) => { const k = $('.work__kind', c); k.textContent = k.textContent.replace(/^\d+/, pad(i + 1)); });
+    list = filtered(); cur = Math.max(0, list.indexOf(shown));
+    buildDots(); measure();
+    const stat = $('#statWorks');
+    if (stat) { if (stat.textContent === stat.dataset.count) stat.textContent = cards.length; stat.dataset.count = cards.length; }
+    document.dispatchEvent(new Event('works:change'));
+  });
 })();
+
+/* ---------- GitHub: ambil daftar repo publik (disimpan 30 menit di browser karena API-nya dibatasi 60 permintaan per jam) ---------- */
+async function githubRepos({ user, collabs }) {
+  const KEY = 'ael:repos', id = [user, ...collabs].join();
+  let old = null;
+  try { old = JSON.parse(localStorage.getItem(KEY)); } catch { /* penyimpanan diblokir */ }
+  if (!old || old.id !== id || !Array.isArray(old.repos)) old = null;
+  if (old && Date.now() - old.t < 30 * 60e3) return old.repos;
+  const get = async path => {
+    const r = await fetch('https://api.github.com' + path, { headers: { Accept: 'application/vnd.github+json' } });
+    if (r.status === 404) return null;
+    if (!r.ok) throw new Error('GitHub ' + r.status);
+    return r.json();
+  };
+  const mine = async () => {
+    const all = [];
+    for (let p = 1; ; p++) {
+      const page = await get(`/users/${user}/repos?per_page=100&sort=pushed&page=${p}`);
+      if (!page) throw new Error('Akun GitHub tidak ditemukan');
+      all.push(...page);
+      if (page.length < 100) return all;
+    }
+  };
+  try {
+    const [own, ...others] = await Promise.all([mine(), ...collabs.map(n => get('/repos/' + n))]);
+    const repos = [...own, ...others.filter(Boolean)].map(r => ({
+      full_name: r.full_name, name: r.name, owner: r.owner.login, description: r.description, language: r.language, topics: r.topics || [],
+      homepage: /^https?:\/\//i.test(r.homepage || '') ? r.homepage : '', url: r.html_url, fork: r.fork, size: r.size, pushed_at: r.pushed_at,
+    }));
+    try { localStorage.setItem(KEY, JSON.stringify({ id, t: Date.now(), repos })); } catch { /* penyimpanan diblokir */ }
+    return repos;
+  } catch { return old && old.repos; }
+}
+
+function setDemo(card, url) {
+  let a = $('[data-demo]', card);
+  if (!a) {
+    a = document.createElement('a'); a.className = 'btn btn--sm btn--primary'; a.textContent = 'Live demo ↗';
+    $('.work__links', card).prepend(a);
+  }
+  a.dataset.demo = a.href = url; a.target = '_blank'; a.rel = 'noopener';
+}
+
+// kartu otomatis untuk repo yang belum punya kartu di index.html
+function repoCard(r, user) {
+  const el = (tag, cls, ...kids) => { const n = document.createElement(tag); if (cls) n.className = cls; n.append(...kids); return n; };
+  const tags = r.topics.map(t => t.toLowerCase()), has = (...k) => k.some(t => tags.includes(t));
+  const cat = has('game', 'roblox') || /^luau?$/i.test(r.language) ? 'game'
+    : has('ai', 'machine-learning', 'computer-vision') || /^(python|jupyter notebook)$/i.test(r.language) ? 'ai'
+    : has('sistem-informasi', 'information-system') ? 'si' : 'web';
+  const label = { game: 'Game', ai: 'AI & eksperimen', si: 'Sistem informasi', web: 'Web app' }[cat];
+  const lang = r.language === 'Blade' ? 'Laravel' : r.language, collab = r.owner.toLowerCase() !== user.toLowerCase();
+  const name = r.name.replace(/[-_]+/g, ' ').trim().replace(/(^|\s)\S/g, s => s.toUpperCase());
+
+  // taruh gambar di assets/projects/<nama-repo>.jpg untuk mengganti cover bawaan
+  const img = el('img', 'project__shot');
+  img.setAttribute('onerror', 'this.remove()');
+  img.loading = 'lazy'; img.draggable = false; img.alt = `Tampilan ${name}`; img.src = `assets/projects/${encodeURIComponent(r.name)}.jpg`;
+  const mock = el('div', 'mock mock--repo',
+    el('div', 'mock__bar', el('i'), el('i'), el('i'), el('span', '', 'github.com/' + r.full_name)),
+    el('div', 'mock__body', el('b', '', name), el('span', '', lang || 'Repositori')));
+  mock.setAttribute('aria-hidden', 'true');
+
+  const src = el('a', 'btn btn--sm btn--ghost', 'Source code ↗');
+  src.href = r.url; src.target = '_blank'; src.rel = 'noopener';
+  const chips = [...new Set([lang, ...r.topics].filter(Boolean))].slice(0, 6);
+  const c = el('article', 'work',
+    el('div', 'work__media project__media', img, mock),
+    el('div', 'work__body',
+      el('div', 'work__meta', el('span', 'work__kind', `00 · ${label}${collab ? ' · Kolaborasi' : ''}`), el('span', 'work__badge', collab ? 'Kolaborasi' : 'Source')),
+      el('h3', 'work__title', name),
+      el('p', 'work__desc', r.description || 'Belum ada deskripsi untuk proyek ini. Kodenya bisa dilihat di GitHub.'),
+      el('ul', 'chips', ...chips.map(t => el('li', '', t))),
+      el('div', 'work__links', src)));
+  c.dataset.repo = r.full_name; c.dataset.cat = cat; c.tabIndex = 0;
+  c.setAttribute('role', 'button'); c.setAttribute('aria-haspopup', 'dialog');
+  if (r.homepage) setDemo(c, r.homepage);
+  return c;
+}
 
 /* ---------- 02 · Stack: logo berjalan, kartu teknologi, saring, detail proyek yang memakainya ---------- */
 (function tech() {
@@ -2000,18 +2116,20 @@ let openWork = () => {};
   const iconFail = img => { const fail = () => { img.parentNode && img.parentNode.classList.add('is-txt'); img.remove(); }; if (img.complete && img.naturalWidth === 0) fail(); else img.addEventListener('error', fail); };
   $$('.tcard__ico img').forEach(iconFail);
 
-  const works = $$('.work');
+  const works = () => $$('.work');
   const chipsOf = w => $$('.chips li', w).map(li => li.textContent.trim().toLowerCase());
   const used = card => {
     const m = card.dataset.match || '';
-    if (m === '*') return works;
+    if (m === '*') return works();
     if (!m) return [];
     const keys = m.split('|').map(k => k.toLowerCase());
-    return works.filter(w => chipsOf(w).some(ch => keys.some(k => ch === k || ch.startsWith(k))));
+    return works().filter(w => chipsOf(w).some(ch => keys.some(k => ch === k || ch.startsWith(k))));
   };
-  cards.forEach(c => { const n = used(c).length; $('.tcard__n', c).textContent = n ? `${n} proyek` : 'Proyek pribadi'; });
+  const count = () => cards.forEach(c => { const n = used(c).length; $('.tcard__n', c).textContent = n ? `${n} proyek` : 'Proyek pribadi'; });
+  count();
+  document.addEventListener('works:change', count);
 
-  // baris logo berjalan (abu-abu, berwarna saat diarahkan kursor)
+  // baris logo berjalan (abu-abu, berwarna saat diarahkan kursor atau diklik)
   const track = $('#logosTrack');
   if (track) {
     const chips = cards.map(c => {
@@ -2024,6 +2142,10 @@ let openWork = () => {};
     });
     const set = [...chips, ...chips.map(x => x.cloneNode(true))];
     track.append(...set, ...set.map(x => x.cloneNode(true)));
+    track.addEventListener('click', e => {
+      const chip = e.target.closest('.logo-chip');
+      if (chip) $$('.logo-chip', track).forEach(x => x.classList.toggle('is-on', x === chip && !x.classList.contains('is-on')));
+    });
   }
 
   // saring per kategori
@@ -2070,7 +2192,7 @@ let openWork = () => {};
       sm.textContent = $('.work__kind', w).textContent; bt.textContent = $('.work__title', w).textContent; txt.append(sm, bt);
       const arr = document.createElement('span'); arr.textContent = '↗'; arr.setAttribute('aria-hidden', 'true');
       b.append(th, txt, arr);
-      b.addEventListener('click', () => openWork(works.indexOf(w), opener));
+      b.addEventListener('click', () => openWork(works().indexOf(w), opener));
       return b;
     }));
     modal.show(tm, opener);
