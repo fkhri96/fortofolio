@@ -1,12 +1,6 @@
 /**
- * api/comments.js: buku tamu untuk hosting Vercel (pengganti comments.php, yang butuh PHP).
- * Aturan dan bentuk jawabannya sama dengan comments.php, jadi script.js bisa memakai keduanya.
- *
- * Komentar disimpan di Upstash Redis. Setelah databasenya disambungkan ke proyek ini di Vercel, alamat dan
- * token-nya (KV_REST_API_URL dan KV_REST_API_TOKEN) terisi sendiri. Sebelum itu, buku tamu disembunyikan.
- *
- * Menghapus komentar: isi environment variable COMMENTS_ADMIN_KEY di Vercel, lalu buka
- * /api/comments?action=delete&id=ID&key=KATASANDI (ID terlihat di /api/comments).
+ * api/comments.js: buku tamu untuk Vercel, data di Upstash Redis.
+ * Aturan dan bentuk jawabannya sama dengan comments.php.
  */
 const crypto = require('node:crypto');
 

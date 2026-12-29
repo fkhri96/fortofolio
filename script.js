@@ -2,15 +2,13 @@
    Ael Portfolio: interaksi (vanilla JS, tanpa library)
    ========================================================= */
 
-/* EDIT DI SINI: data kontak kamu.
-   Link live demo tiap proyek ada di index.html (atribut data-demo pada tombol "Live demo"). */
 const CONFIG = {
   email: 'fakhri3d891@gmail.com',
   whatsapp: '6289529026711',          // format internasional tanpa + (62...)
   telegram: 'Ririiah',                // username Telegram tanpa @
   phoneLabel: '+62 895-2902-6711 / @Ririiah',
   location: 'Boyolali, Jawa Tengah',
-  commentsApi: ['api/comments', 'comments.php'],   // buku tamu: versi Vercel, lalu versi PHP; dipakai yang pertama menjawab. Kosongkan [] untuk menyembunyikan
+  commentsApi: ['api/comments', 'comments.php'],   // buku tamu: versi Vercel, lalu versi PHP; dipakai yang pertama menjawab
   github: {
     user: 'fkhri96',                  // semua repo publik akun ini tampil di bagian Work (fork dan repo kosong dilewati)
     collabs: [],                      // repo publik milik orang lain yang kamu ikut kerjakan
@@ -2128,7 +2126,6 @@ function repoCard(r, user) {
   const lang = r.language === 'Blade' ? 'Laravel' : r.language, collab = r.owner.toLowerCase() !== user.toLowerCase();
   const name = r.name.replace(/[-_]+/g, ' ').trim().replace(/(^|\s)\S/g, s => s.toUpperCase());
 
-  // taruh gambar di assets/projects/<nama-repo>.jpg untuk mengganti cover bawaan
   const img = el('img', 'project__shot');
   img.setAttribute('onerror', 'this.remove()');
   img.loading = 'lazy'; img.draggable = false; img.alt = `Tampilan ${name}`; img.src = `assets/projects/${encodeURIComponent(r.name)}.jpg`;

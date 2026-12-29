@@ -1,11 +1,10 @@
 <?php
 /**
  * comments.php: backend komentar portofolio (PHP 7.4+, tanpa database).
- * Upload ke folder yang sama dengan index.html di hosting yang mendukung PHP.
  * Komentar disimpan di comments_data.php (dibuat otomatis, tidak bisa dibuka langsung dari browser).
  */
-const ADMIN_KEY    = '';   // isi kata sandi untuk bisa menghapus komentar: comments.php?action=delete&id=ID&key=KATASANDI
-const ALLOW_ORIGIN = '';   // kosong = hanya situs yang sama. Isi 'https://domainmu.com' bila index.html ada di domain lain
+const ADMIN_KEY    = '';   // kunci untuk menghapus komentar
+const ALLOW_ORIGIN = '';   // kosong = hanya situs yang sama
 const MAX_NAME = 40;
 const MAX_MSG = 500;
 const MAX_STORED = 1000;
