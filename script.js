@@ -2355,7 +2355,7 @@ let openWork = () => {};
     stage.replaceChildren(node);
     if (!reduceMotion && node.animate) node.animate([{ opacity: 0, transform: `translateX(${(dir || 0) * 40}px) scale(.97)` }, { opacity: 1, transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.16, 1, .3, 1)' });
     $('#cvCrumb').textContent = `${pad(cur + 1)} / ${pad(N)} · ${c.dataset.issuer || 'Sertifikat'}`;
-    $('#cvMeta').textContent = `${c.dataset.cat || 'Sertifikat'} · ${c.classList.contains('is-soon') ? 'Belum diunggah' : 'Terverifikasi'}`;
+    $('#cvMeta').textContent = `${c.dataset.cat || 'Sertifikat'} · ${c.classList.contains('is-soon') ? 'Belum diunggah' : c.dataset.verify ? 'Terverifikasi' : 'Selesai'}`;
     $('#cvTitle').textContent = title;
     $('#cvDesc').textContent = $('.cred__desc', c).textContent;
     verify.hidden = !c.dataset.verify; if (c.dataset.verify) verify.href = c.dataset.verify;

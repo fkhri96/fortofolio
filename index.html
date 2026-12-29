@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261226t" />
+  <link rel="stylesheet" href="style.css?v=20261229b" />
 </head>
 <body class="is-loading">
   <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
@@ -970,10 +970,10 @@
     <div class="beam" aria-hidden="true"><i class="beam__line"></i><span class="beam__chip"><b>06</b>Sertifikat</span></div>
 
     <!-- ============ 06 · SERTIFIKAT ============ -->
-    <!-- Tiap <article class="cred"> = satu sertifikat. Untuk mengisi sertifikat asli:
-         1. ganti <span class="cred__paper">…</span> dengan <img class="cred__img" src="assets/certs/nama-file.jpg" alt="Sertifikat …" loading="lazy" />
-         2. hapus class "is-soon" dan elemen <span class="cred__soon">, isi data-issuer (penerbit) dan teks judul/keterangan
-         3. opsional: data-verify="https://link-verifikasi" untuk tombol "Verifikasi sertifikat"
+    <!-- Tiap <article class="cred"> = satu sertifikat. Untuk menambah sertifikat baru:
+         1. simpan gambarnya di assets/certs/, lalu salin satu <article class="cred"> dan ganti src + alt gambarnya
+         2. isi nomor urut, data-issuer (penerbit), data-cat (kategori), tanggal, judul, dan keterangan
+         3. opsional: data-verify="https://link-verifikasi" untuk tombol "Verifikasi sertifikat"; tanpa ini statusnya "Selesai"
          Lebih dari 6 kartu = muncul tombol "Lihat semua" otomatis. -->
     <section class="section" id="certs">
       <span class="bgword" aria-hidden="true">CERTS</span>
@@ -985,71 +985,75 @@
           <p class="section__sub">Kursus, pelatihan, dan acara yang mendukung skill back-end saya. Klik kartu untuk melihatnya lebih besar.</p>
         </header>
         <div class="creds" id="creds">
-          <article class="cred is-soon" tabindex="0" role="button" data-issuer="Segera ditambahkan" data-cat="Back-End" aria-label="Lihat sertifikat PHP &amp; Laravel">
+          <article class="cred" tabindex="0" role="button" data-issuer="MongoDB" data-cat="Database" data-verify="https://www.credly.com/badges/78b335e0-a755-4831-9af1-e53c2dff5d25" aria-label="Lihat sertifikat MongoDB Overview">
             <div class="cred__media">
-              <span class="cred__paper" aria-hidden="true"><i class="cred__seal"></i><b>Certificate</b><em>PHP &amp; Laravel</em><span class="cred__lines"><i></i><i></i><i></i></span></span>
-              <span class="cred__soon">Segera</span>
+              <img class="cred__img" src="assets/certs/mongodb-overview.webp" width="1600" height="1132" alt="Sertifikat MongoDB Overview dari MongoDB" loading="lazy" />
               <span class="cred__go" aria-hidden="true">↗</span>
             </div>
-            <p class="cred__meta"><span>01</span> · <span>Segera ditambahkan</span></p>
-            <h3 class="cred__title">PHP &amp; Laravel</h3>
-            <p class="cred__desc">Slot untuk sertifikat kursus atau pelatihan PHP dan Laravel: routing, Eloquent, autentikasi, dan REST API.</p>
-            <p class="cred__foot"><span>Back-End</span><span>Lihat ↵</span></p>
-          </article>
-          <article class="cred is-soon" tabindex="0" role="button" data-issuer="Segera ditambahkan" data-cat="Database" aria-label="Lihat sertifikat Database &amp; SQL">
-            <div class="cred__media">
-              <span class="cred__paper" aria-hidden="true"><i class="cred__seal"></i><b>Certificate</b><em>Database &amp; SQL</em><span class="cred__lines"><i></i><i></i><i></i></span></span>
-              <span class="cred__soon">Segera</span>
-              <span class="cred__go" aria-hidden="true">↗</span>
-            </div>
-            <p class="cred__meta"><span>02</span> · <span>Segera ditambahkan</span></p>
-            <h3 class="cred__title">Database &amp; SQL</h3>
-            <p class="cred__desc">Slot untuk sertifikat perancangan database, MySQL, dan penulisan query SQL.</p>
+            <p class="cred__meta"><span>01</span> · <span>MongoDB · 29 Des 2026</span></p>
+            <h3 class="cred__title">MongoDB Overview</h3>
+            <p class="cred__desc">Core Concepts and Architecture: konsep inti dan arsitektur database MongoDB.</p>
             <p class="cred__foot"><span>Database</span><span>Lihat ↵</span></p>
           </article>
-          <article class="cred is-soon" tabindex="0" role="button" data-issuer="Segera ditambahkan" data-cat="API &amp; Integrasi" aria-label="Lihat sertifikat REST API &amp; Payment">
+          <article class="cred" tabindex="0" role="button" data-issuer="Dicoding" data-cat="OOP &amp; Clean Code" data-verify="https://www.dicoding.com/certificates/N9ZO0N14YXG5" aria-label="Lihat sertifikat Belajar Prinsip Pemrograman SOLID">
             <div class="cred__media">
-              <span class="cred__paper" aria-hidden="true"><i class="cred__seal"></i><b>Certificate</b><em>REST API &amp; Payment</em><span class="cred__lines"><i></i><i></i><i></i></span></span>
-              <span class="cred__soon">Segera</span>
+              <img class="cred__img" src="assets/certs/dicoding-prinsip-solid.webp" width="1600" height="1132" alt="Sertifikat Belajar Prinsip Pemrograman SOLID dari Dicoding" loading="lazy" />
               <span class="cred__go" aria-hidden="true">↗</span>
             </div>
-            <p class="cred__meta"><span>03</span> · <span>Segera ditambahkan</span></p>
-            <h3 class="cred__title">REST API &amp; Payment</h3>
-            <p class="cred__desc">Slot untuk sertifikat pembuatan REST API dan integrasi layanan seperti payment gateway.</p>
-            <p class="cred__foot"><span>API &amp; Integrasi</span><span>Lihat ↵</span></p>
+            <p class="cred__meta"><span>02</span> · <span>Dicoding · 29 Des 2026</span></p>
+            <h3 class="cred__title">Belajar Prinsip Pemrograman SOLID</h3>
+            <p class="cred__desc">Pilar OOP, relasi antar objek, dan lima prinsip SOLID. Kelas 15 jam dengan ujian akhir.</p>
+            <p class="cred__foot"><span>OOP &amp; Clean Code</span><span>Lihat ↵</span></p>
           </article>
-          <article class="cred is-soon" tabindex="0" role="button" data-issuer="Segera ditambahkan" data-cat="Tools" aria-label="Lihat sertifikat Git &amp; GitHub">
+          <article class="cred" tabindex="0" role="button" data-issuer="Dicoding" data-cat="Java" data-verify="https://www.dicoding.com/certificates/53XEM1700PRN" aria-label="Lihat sertifikat Memulai Pemrograman dengan Java">
             <div class="cred__media">
-              <span class="cred__paper" aria-hidden="true"><i class="cred__seal"></i><b>Certificate</b><em>Git &amp; GitHub</em><span class="cred__lines"><i></i><i></i><i></i></span></span>
-              <span class="cred__soon">Segera</span>
+              <img class="cred__img" src="assets/certs/dicoding-pemrograman-java.webp" width="1600" height="1132" alt="Sertifikat Memulai Pemrograman dengan Java dari Dicoding" loading="lazy" />
               <span class="cred__go" aria-hidden="true">↗</span>
             </div>
-            <p class="cred__meta"><span>04</span> · <span>Segera ditambahkan</span></p>
-            <h3 class="cred__title">Git &amp; GitHub</h3>
-            <p class="cred__desc">Slot untuk sertifikat version control dan kolaborasi kode memakai Git dan GitHub.</p>
-            <p class="cred__foot"><span>Tools</span><span>Lihat ↵</span></p>
+            <p class="cred__meta"><span>03</span> · <span>Dicoding · 29 Des 2026</span></p>
+            <h3 class="cred__title">Memulai Pemrograman dengan Java</h3>
+            <p class="cred__desc">Dasar Java, control flow, collection, OOP, dan studi kasus. Kelas 15 jam dengan ujian akhir.</p>
+            <p class="cred__foot"><span>Java</span><span>Lihat ↵</span></p>
           </article>
-          <article class="cred is-soon" tabindex="0" role="button" data-issuer="Segera ditambahkan" data-cat="AI" aria-label="Lihat sertifikat AI untuk Developer">
+          <article class="cred" tabindex="0" role="button" data-issuer="Cisco Networking Academy" data-cat="Keamanan Siber" aria-label="Lihat sertifikat Introduction to Cybersecurity">
             <div class="cred__media">
-              <span class="cred__paper" aria-hidden="true"><i class="cred__seal"></i><b>Certificate</b><em>AI untuk Developer</em><span class="cred__lines"><i></i><i></i><i></i></span></span>
-              <span class="cred__soon">Segera</span>
+              <img class="cred__img" src="assets/certs/cisco-introduction-to-cybersecurity.webp" width="1600" height="1236" alt="Sertifikat Introduction to Cybersecurity dari Cisco Networking Academy" loading="lazy" />
               <span class="cred__go" aria-hidden="true">↗</span>
             </div>
-            <p class="cred__meta"><span>05</span> · <span>Segera ditambahkan</span></p>
-            <h3 class="cred__title">AI untuk Developer</h3>
-            <p class="cred__desc">Slot untuk sertifikat pemanfaatan AI API (Gemini / OpenAI) di dalam aplikasi.</p>
-            <p class="cred__foot"><span>AI</span><span>Lihat ↵</span></p>
+            <p class="cred__meta"><span>04</span> · <span>Cisco Networking Academy · 29 Des 2026</span></p>
+            <h3 class="cred__title">Introduction to Cybersecurity</h3>
+            <p class="cred__desc">Ancaman dan celah keamanan yang umum, serta cara melindungi diri dan organisasi saat online.</p>
+            <p class="cred__foot"><span>Keamanan Siber</span><span>Lihat ↵</span></p>
           </article>
-          <article class="cred is-soon" tabindex="0" role="button" data-issuer="Segera ditambahkan" data-cat="Kampus" aria-label="Lihat sertifikat Seminar &amp; Pelatihan">
+          <article class="cred" tabindex="0" role="button" data-issuer="Kaggle" data-cat="Pemrograman" aria-label="Lihat sertifikat Intro to Programming">
             <div class="cred__media">
-              <span class="cred__paper" aria-hidden="true"><i class="cred__seal"></i><b>Certificate</b><em>Seminar &amp; Pelatihan</em><span class="cred__lines"><i></i><i></i><i></i></span></span>
-              <span class="cred__soon">Segera</span>
+              <img class="cred__img" src="assets/certs/kaggle-intro-to-programming.webp" width="2000" height="1233" alt="Sertifikat Intro to Programming dari Kaggle" loading="lazy" />
               <span class="cred__go" aria-hidden="true">↗</span>
             </div>
-            <p class="cred__meta"><span>06</span> · <span>Segera ditambahkan</span></p>
-            <h3 class="cred__title">Seminar &amp; Pelatihan</h3>
-            <p class="cred__desc">Slot untuk sertifikat seminar, workshop, dan kegiatan di Universitas Boyolali.</p>
-            <p class="cred__foot"><span>Kampus</span><span>Lihat ↵</span></p>
+            <p class="cred__meta"><span>05</span> · <span>Kaggle · 29 Des 2026</span></p>
+            <h3 class="cred__title">Intro to Programming</h3>
+            <p class="cred__desc">Kursus pengantar pemrograman dari Kaggle Learn.</p>
+            <p class="cred__foot"><span>Pemrograman</span><span>Lihat ↵</span></p>
+          </article>
+          <article class="cred" tabindex="0" role="button" data-issuer="Dicoding" data-cat="Manajemen Proyek" data-verify="https://www.dicoding.com/certificates/1OP87R8L8ZQK" aria-label="Lihat sertifikat Belajar Dasar Manajemen Proyek">
+            <div class="cred__media">
+              <img class="cred__img" src="assets/certs/dicoding-manajemen-proyek.webp" width="1600" height="1132" alt="Sertifikat Belajar Dasar Manajemen Proyek dari Dicoding" loading="lazy" />
+              <span class="cred__go" aria-hidden="true">↗</span>
+            </div>
+            <p class="cred__meta"><span>06</span> · <span>Dicoding · 29 Des 2026</span></p>
+            <h3 class="cred__title">Belajar Dasar Manajemen Proyek</h3>
+            <p class="cred__desc">Siklus proyek, Waterfall dan Agile, serta peran manajer proyek. Kelas 11 jam dengan ujian akhir.</p>
+            <p class="cred__foot"><span>Manajemen Proyek</span><span>Lihat ↵</span></p>
+          </article>
+          <article class="cred" tabindex="0" role="button" data-issuer="Cisco Networking Academy" data-cat="Keamanan Siber" aria-label="Lihat sertifikat Introduction to Cybersecurity, versi dengan Cert ID">
+            <div class="cred__media">
+              <img class="cred__img" src="assets/certs/cisco-cybersecurity-certificate.webp" width="1600" height="1084" alt="Sertifikat Introduction to Cybersecurity dari Cisco Networking Academy, versi dengan Cert ID" loading="lazy" />
+              <span class="cred__go" aria-hidden="true">↗</span>
+            </div>
+            <p class="cred__meta"><span>07</span> · <span>Cisco Networking Academy · 29 Des 2026</span></p>
+            <h3 class="cred__title">Introduction to Cybersecurity</h3>
+            <p class="cred__desc">Sertifikat kelulusan dari kursus yang sama, versi dengan Cert ID dan kode QR.</p>
+            <p class="cred__foot"><span>Keamanan Siber</span><span>Lihat ↵</span></p>
           </article>
         </div>
         <div class="creds__more"><button type="button" class="creds__toggle" id="credToggle" hidden></button></div>
@@ -1386,6 +1390,6 @@
   <a href="#home" class="to-top" id="toTop" aria-label="Kembali ke atas">↑</a>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=20261226t"></script>
+  <script src="script.js?v=20261229b"></script>
 </body>
 </html>

@@ -1507,7 +1507,7 @@ body.modal-open { overflow: hidden; }
 .cred:hover, .cred:focus-visible { transform: translateY(-8px); border-color: rgba(var(--a-rgb), .45); background: var(--panel-solid); box-shadow: 0 40px 60px -40px var(--shadow); }
 .cred:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .cred__media { position: relative; aspect-ratio: 16 / 9.4; border-radius: 14px; overflow: hidden; background: #eef0f5; margin-bottom: 16px; }
-.cred__img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease-out); }
+.cred__img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .8s var(--ease-out); }
 .cred__paper {
   position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 3px; padding: 0 16% 0 8%;
   background: linear-gradient(140deg, #ffffff, #eceef5); color: #17171d; text-align: center;
@@ -1538,7 +1538,7 @@ body.modal-open { overflow: hidden; }
 
 /* ---- Viewer sertifikat ---- */
 .cv__box { width: min(880px, 100%); }
-.cv__stage { position: relative; display: grid; place-items: center; height: min(56vh, 470px); padding: 4%; border-radius: 18px; border: 1px solid var(--line); background: radial-gradient(120% 90% at 50% 0%, rgba(var(--a-rgb), .1), transparent 70%); overflow: hidden; touch-action: pan-y; }
+.cv__stage { position: relative; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; height: min(56vh, 470px); padding: 4%; border-radius: 18px; border: 1px solid var(--line); background: radial-gradient(120% 90% at 50% 0%, rgba(var(--a-rgb), .1), transparent 70%); overflow: hidden; touch-action: pan-y; }
 .cv__img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 10px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7); }
 .cv__paper { position: relative; width: min(600px, 100%); aspect-ratio: 16 / 10.6; max-height: 100%; border-radius: 10px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7); }
 .cv__paper .cred__paper { gap: 6px; }
