@@ -13,8 +13,8 @@ const CONFIG = {
   commentsApi: 'comments.php',        // kosongkan untuk menyembunyikan buku tamu
   github: {
     user: 'fkhri96',                  // semua repo publik akun ini tampil di bagian Work (fork dan repo kosong dilewati)
-    collabs: ['Rycuy/media-grafika'], // repo publik milik orang lain yang kamu ikut kerjakan
-    hide: ['fkhri96/fkhri96'],        // repo yang tidak perlu tampil
+    collabs: [],                      // repo publik milik orang lain yang kamu ikut kerjakan
+    hide: ['fkhri96/fkhri96', 'fkhri96/portofolio', 'fkhri96/portofilio3d'], // repo yang tidak perlu tampil
   },
 };
 
