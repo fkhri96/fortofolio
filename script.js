@@ -2806,6 +2806,7 @@ $('#openForm') && $('#openForm').addEventListener('click', e => modal.show($('#f
     if (reset) offset = 0;
     try {
       const r = await fetch(`${api}?limit=${PAGE}&offset=${offset}`, { headers: { Accept: 'application/json' } });
+      if (r.status === 404) { sec.hidden = true; return; }   // hosting tanpa PHP (misalnya Vercel): buku tamu disembunyikan
       if (!r.ok) throw new Error(r.status);
       const d = await r.json();
       if (reset) list.replaceChildren();
