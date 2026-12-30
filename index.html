@@ -20,8 +20,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261230i" />
-  <link rel="preload" href="script.js?v=20261230i" as="script" />
+  <link rel="stylesheet" href="style.css?v=20261230j" />
+  <link rel="preload" href="script.js?v=20261230j" as="script" />
 </head>
 <body class="is-loading">
   <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
@@ -1330,19 +1330,25 @@
   <!-- ============ DETAIL PROYEK ============ -->
   <div class="modal pm" id="projModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" hidden>
     <div class="modal__box pm__box">
-      <div class="modal__top">
-        <span class="modal__crumb" id="pmCrumb">Studi kasus</span>
-        <div class="modal__tools">
-          <button type="button" class="modal__btn" id="pmPrev" aria-label="Proyek sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
-          <button type="button" class="modal__btn" id="pmNext" aria-label="Proyek berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-          <button type="button" class="modal__btn" data-close aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <div class="pm__top">
+        <div class="pm__bar">
+          <div class="pm__tabs" role="tablist" aria-label="Isi detail proyek">
+            <button type="button" class="pm__tab" role="tab" id="pmTabCase" aria-controls="pmCase" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12.5 9 5 9-5"/></svg>Studi kasus</button>
+            <button type="button" class="pm__tab" role="tab" id="pmTabCode" aria-controls="pmCode" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Kode &amp; file</button>
+          </div>
+          <button type="button" class="pm__pill" id="pmShare" aria-label="Bagikan link proyek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.4 10.8 7.2-4.4M8.4 13.2l7.2 4.4"/></svg><span>Bagikan</span></button>
+          <button type="button" class="pm__pill pm__pill--x" data-close aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         </div>
+        <div class="pm__pager"><button type="button" class="modal__btn" id="pmPrev" aria-label="Proyek sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><span id="pmPage"></span><button type="button" class="modal__btn" id="pmNext" aria-label="Proyek berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
       </div>
       <div class="pm__grid">
         <div class="pm__mediacol">
-          <div class="pm__media" id="pmMedia"></div>
-          <p class="pm__cap" id="pmShotCap" hidden></p>
-          <div class="pm__shots" id="pmShots" role="group" aria-label="Galeri gambar proyek" hidden></div>
+          <div id="pmCase" role="tabpanel" aria-labelledby="pmTabCase">
+            <div class="pm__media" id="pmMedia"></div>
+            <p class="pm__cap" id="pmShotCap" hidden></p>
+            <div class="pm__shots" id="pmShots" role="group" aria-label="Galeri gambar proyek" hidden></div>
+          </div>
+          <div class="pm__code" id="pmCode" role="tabpanel" aria-labelledby="pmTabCode" hidden></div>
         </div>
         <div class="pm__info">
           <span class="pm__kind" id="pmKind"></span>
@@ -1470,7 +1476,7 @@
       var sudah = false;
       function muat() {
         if (sudah) return; sudah = true;
-        var s = document.createElement('script'); s.src = 'script.js?v=20261230i'; document.body.appendChild(s);
+        var s = document.createElement('script'); s.src = 'script.js?v=20261230j'; document.body.appendChild(s);
       }
       (function tunggu() { window.introAt ? requestAnimationFrame(function () { requestAnimationFrame(muat); }) : setTimeout(tunggu, 16); })();
       setTimeout(muat, 1000);
