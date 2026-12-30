@@ -1174,23 +1174,6 @@ const smokeFx = (function () {
   let sprites = null;
   const getSprites = () => sprites || (sprites = [1, 2, 3, 4].map(makeSprite));
 
-  // label kecil "Graphite mode" yang ikut kursor
-  const tag = document.createElement('div');
-  tag.className = 'graph-tag'; tag.setAttribute('aria-hidden', 'true');
-  tag.innerHTML = '<b><i></i>Graphite mode</b><small></small>';
-  document.body.appendChild(tag);
-  let gx = 0, gy = 0, gtx = 0, gty = 0, graf = 0, gon = false;
-  const tagLoop = () => {
-    gx += (gtx - gx) * .25; gy += (gty - gy) * .25;
-    tag.style.translate = `${gx.toFixed(1)}px ${gy.toFixed(1)}px`;
-    graf = gon || Math.abs(gtx - gx) + Math.abs(gty - gy) > .5 ? requestAnimationFrame(tagLoop) : 0;
-  };
-  const tagText = box => {
-    const locked = box.classList.contains('is-locked');
-    $('b', tag).lastChild.textContent = locked ? 'Graphite · locked' : 'Graphite mode';
-    $('small', tag).textContent = box.closest('#idcard') ? (locked ? 'tahan untuk reset · klik balik' : 'tahan = penuh · klik = balik') : (locked ? 'klik untuk reset' : 'klik untuk kunci');
-    tag.classList.toggle('is-locked', locked);
-  };
 
   function attach(box) {
     if (box._smoke) { box._smoke.resize(); return box._smoke; }
@@ -1302,11 +1285,9 @@ const smokeFx = (function () {
       const r = box.getBoundingClientRect();
       return [(e.clientX - r.left) * W / (r.width || 1), (e.clientY - r.top) * H / (r.height || 1)];
     };
-    // ID card: tanpa jejak asap saat digeser, cukup label petunjuk; graphite-nya lewat tahan lama saja
+    // ID card: tanpa jejak asap saat digeser; graphite-nya lewat tahan lama saja
     const trail = !box.closest('#idcard');
-    const showTag = e => { tagText(box); gtx = gx = e.clientX + 18; gty = gy = e.clientY + 18; gon = true; tag.classList.add('show'); if (!graf) graf = requestAnimationFrame(tagLoop); };
-    const begin = (e, withTag) => {
-      if (withTag) showTag(e);
+    const begin = e => {
       if (!trail) return;
       hover = true; [lx, ly] = pos(e); tx = lx; ty = ly; carry = 0;
       box.classList.add('is-hover');
@@ -1314,19 +1295,17 @@ const smokeFx = (function () {
       kick();
     };
     const end = () => {
-      gon = false; tag.classList.remove('show');
       if (!trail) return;
       hover = false; box.classList.remove('is-hover');
       kick();
     };
     // asap selalu mengikuti kursor, juga kalau Windows diatur "kurangi animasi" (ini digerakkan pengunjung sendiri).
     // mouse & pena: cukup diarahkan; jari (HP/tablet): asap mengikuti selama jari menempel dan digeser
-    box.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') begin(e, true); });
-    box.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') begin(e, false); });
+    box.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') begin(e); });
+    box.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') begin(e); });
     box.addEventListener('pointerup', e => { if (e.pointerType === 'touch') end(); });
     box.addEventListener('pointercancel', end);
     box.addEventListener('pointermove', e => {
-      if (e.pointerType !== 'touch') { gtx = e.clientX + 18; gty = e.clientY + 18; }
       if (!hover) return;
       [tx, ty] = pos(e);
       kick();
@@ -1339,7 +1318,6 @@ const smokeFx = (function () {
         lockOn = on; lockX = x == null ? W / 2 : x; lockY = y == null ? H / 2 : y;
         box.classList.toggle('is-locked', on);
         if (on) for (let k = 0; k < 6; k++) spawn(lockX, lockY, (Math.random() - .5) * 900, (Math.random() - .5) * 900, true);
-        if (hover) tagText(box);
         kick();
       },
     };
@@ -1358,13 +1336,11 @@ const smokeFx = (function () {
 
 /* ---------- Kartu potret: klik untuk mengunci mode sketsa pensil ---------- */
 (function portraitCard() {
-  const card = $('#pcard'), photo = $('#pcardPhoto'), mode = $('#pcardMode'), hint = $('#pcardHint');
+  const card = $('#pcard'), photo = $('#pcardPhoto');
   if (!card || !photo) return;
   const set = () => {
     const locked = photo.classList.contains('is-locked'), hover = photo.classList.contains('is-hover');
     card.dataset.mode = locked ? 'locked' : hover ? 'hover' : 'idle';
-    mode.textContent = locked ? 'Graphite mode · locked' : hover ? 'Sketch reveal active' : (isTouch ? 'Tap for graphite' : 'Hover for graphite');
-    hint.textContent = locked ? (isTouch ? 'Tap to reset' : 'Click to reset') : (isTouch ? 'Tap to lock' : 'Click to lock');
     photo.setAttribute('aria-pressed', String(locked));
   };
   const toggle = (x, y) => {
@@ -1839,7 +1815,7 @@ let openWork = () => {};
 (function works() {
   const stage = $('#works');
   if (!stage) return;
-  const cards = $$('.work', stage), pm = $('#projModal'), pill = $('#cursorPill');
+  const cards = $$('.work', stage), pm = $('#projModal');
   const pad = v => String(v).padStart(2, '0');
   const title = c => $('.work__title', c).textContent.trim();
   const prep = c => {
@@ -1914,26 +1890,11 @@ let openWork = () => {};
     cur = 0; buildDots(); layout();
   }));
 
-  // kartu tengah: miring 3D + label "Lihat detail" mengikuti kursor; kartu samping: klik untuk ke tengah
-  let px = 0, py = 0, tx = 0, ty = 0, praf = 0, pon = false;
-  const pillLoop = () => {
-    px += (tx - px) * .22; py += (ty - py) * .22;
-    pill.style.translate = `${px.toFixed(1)}px ${py.toFixed(1)}px`;
-    praf = pon || Math.abs(tx - px) + Math.abs(ty - py) > .5 ? requestAnimationFrame(pillLoop) : 0;
-  };
-  const pillOn = (on, e) => {
-    if (!pill) return;
-    if (on && !pon) { tx = px = e.clientX; ty = py = e.clientY; }
-    pon = on; pill.classList.toggle('show', on);
-    if (on && !praf) praf = requestAnimationFrame(pillLoop);
-  };
+  // kartu tengah: miring 3D; kartu samping: klik untuk ke tengah
   const bind = c => {
     c.addEventListener('pointermove', e => {
       if (e.pointerType !== 'mouse' || stage.classList.contains('is-drag')) return;
-      const on = c.classList.contains('is-active');
-      pillOn(on, e);
-      tx = e.clientX; ty = e.clientY;
-      if (!on || reduceMotion) return;
+      if (!c.classList.contains('is-active') || reduceMotion) return;
       c.classList.add('is-tilt');
       const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
       c.style.setProperty('--ry', ((x - .5) * 9).toFixed(2) + 'deg');
@@ -1944,7 +1905,6 @@ let openWork = () => {};
     c.addEventListener('pointerleave', () => {
       c.classList.remove('is-tilt');
       ['--rx', '--ry'].forEach(p => c.style.removeProperty(p));
-      pillOn(false);
     });
     c.addEventListener('click', () => {
       if (c.classList.contains('is-active')) openWork(cards.indexOf(c), c);
@@ -1965,7 +1925,7 @@ let openWork = () => {};
     const dx = e.clientX - sx, dy = e.clientY - sy;
     if (!moved) {
       if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(dy)) return;
-      moved = true; stage.setPointerCapture(pid); stage.classList.add('is-drag'); pillOn(false);
+      moved = true; stage.setPointerCapture(pid); stage.classList.add('is-drag');
     }
     dragX = dx; layout();
   });
@@ -2350,7 +2310,7 @@ function repoCard(r, user) {
       count.textContent = `${pad(cur + 1)} / ${pad(n)}`;
       if (numEl) numEl.textContent = pad(cur + 1);
       if (totEl) totEl.textContent = `/ ${pad(n)}`;
-      hint.textContent = `${label} ${cur + 1} dari ${n} · ` + (isTouch ? 'ketuk atau geser ke samping' : 'klik atau seret kartu ke atas');
+      hint.textContent = `${label} ${cur + 1} dari ${n}`;
       if (n) deck.dispatchEvent(new CustomEvent('deck:change', { detail: { card: cards[cur], index: cur, total: n } }));
     };
     const next = () => {
@@ -2908,7 +2868,7 @@ $('#year').textContent = new Date().getFullYear();
 (function listen() {
   const sec = $('#playlist');
   if (!sec) return;
-  const btn = $('#musicBtn'), gbtn = $('#gramoBtn'), state = $('#musicState'), hint = $('#gramoHint');
+  const btn = $('#musicBtn'), gbtn = $('#gramoBtn'), state = $('#musicState');
   const URI = 'spotify:playlist:3RTYzxeTg9Nn7V6vf6TW0M';
   let loaded = false, ctrl = null, ready = false, want = false, playing = false, nudge = 0;
   function setPlaying(on) {
@@ -2916,7 +2876,6 @@ $('#year').textContent = new Date().getFullYear();
     clearTimeout(nudge);
     sec.classList.toggle('is-playing', on);
     state.textContent = on ? 'Sedang diputar' : (ready ? 'Dijeda' : 'Belum diputar');
-    hint.textContent = on ? 'Sedang diputar · klik untuk jeda' : 'Klik pemutar untuk memutar musik';
     const label = on ? 'Jeda playlist' : 'Putar playlist';
     btn.setAttribute('aria-label', label); gbtn.setAttribute('aria-label', label + ' di pemutar piringan');
     gbtn.setAttribute('aria-pressed', String(on));

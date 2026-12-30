@@ -20,8 +20,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261230d" />
-  <link rel="preload" href="script.js?v=20261230e" as="script" />
+  <link rel="stylesheet" href="style.css?v=20261230f" />
+  <link rel="preload" href="script.js?v=20261230f" as="script" />
 </head>
 <body class="is-loading">
   <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
@@ -127,16 +127,14 @@
           </div>
         </div>
 
-        <!-- Kartu potret: arahkan kursor untuk sketsa pensil (graphite), klik untuk mengunci -->
+        <!-- Kartu potret -->
         <figure class="pcard reveal" id="pcard">
           <div class="pcard__head"><span>@fkhri96</span><span>00 — Portrait</span></div>
           <div class="pcard__photo profile-reveal" id="pcardPhoto" role="button" tabindex="0" aria-pressed="false" aria-label="Foto Alhady Fakhri. Klik untuk mengunci mode sketsa pensil.">
             <img src="assets/foto-portrait.jpg" alt="" class="profile-reveal__img profile-reveal__img--base" width="720" height="960" fetchpriority="high" draggable="false" />
           </div>
-          <figcaption class="pcard__foot"><span id="pcardMode">Hover for graphite</span><span id="pcardHint">Click to lock</span></figcaption>
         </figure>
       </div>
-      <a href="#projects" class="scroll-cue" aria-label="Gulir ke bagian Work"><span>Scroll</span><i></i></a>
     </section>
 
     <!-- garis cahaya pembatas bagian (dianimasikan saat terlihat) -->
@@ -377,7 +375,6 @@
           <span class="cf__count" id="workCount" aria-live="polite">01 / 09</span>
           <button type="button" class="cf__btn" id="workNext" aria-label="Proyek berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
         </div>
-        <p class="cf__hint">Geser atau klik kartu samping · klik kartu tengah untuk detail</p>
 
         <div class="center reveal works__more"><a href="https://github.com/fkhri96?tab=repositories" target="_blank" rel="noopener" class="btn btn--ghost">Lihat semua repositori ↗</a></div>
       </div>
@@ -550,7 +547,7 @@
               <span class="live"><span class="pulse-dot"></span>simulasi</span>
             </div>
             <div class="flow" id="flow" role="img" aria-label="Simulasi alur request: Client mengirim request ke Laravel API, yang memakai Auth, Queue, MySQL, Midtrans, Gemini AI, dan bot WhatsApp"></div>
-            <p class="flow__cap" id="flowCap" aria-live="polite">Arahkan kursor ke salah satu komponen untuk melihat perannya.</p>
+            <p class="flow__cap" id="flowCap" aria-live="polite"></p>
             <ol class="flow__log" id="flowLog" aria-label="Log request terbaru"></ol>
           </article>
 
@@ -558,7 +555,6 @@
           <article class="bcard bcard--orbit reveal">
             <div class="bcard__head">
               <h3 class="bcard__title">Tech orbit</h3>
-              <span class="bcard__hint">seret untuk memutar</span>
             </div>
             <div class="orbit" id="orbit">
               <canvas id="orbitCv" role="img" aria-label="Bola logo teknologi yang berputar: PHP, Laravel, MySQL, Node.js, JavaScript, HTML, CSS, React, Bootstrap, Git, Composer, Python, REST API, Midtrans, Gemini"></canvas>
@@ -835,10 +831,8 @@
                 <div class="idcard__qrbox"><img src="assets/qr-instagram.png" alt="QR code Instagram @ryalwaysv2" width="1000" height="1000" loading="lazy" decoding="async" draggable="false" /></div>
                 <p class="idcard__ig"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg>@ryalwaysv2</p>
                 <a class="idcard__iglink" href="https://instagram.com/ryalwaysv2" target="_blank" rel="noopener" tabindex="-1">Buka Instagram <span aria-hidden="true">↗</span></a>
-                <span class="idcard__fliphint">Klik kartu untuk kembali</span>
               </div>
             </div>
-            <p class="id-stage__hint">Seret atau klik kartu untuk membalik</p>
           </div>
         </div>
 
@@ -1015,7 +1009,6 @@
           </svg>
           <!-- not musik yang melayang keluar dari speaker -->
           <div class="gramo__notes" aria-hidden="true"><i>♪</i><i>♫</i><i>♪</i><i>♬</i><i>♫</i><i>♪</i></div>
-          <p class="gramo__hint" id="gramoHint">Klik pemutar untuk memutar musik</p>
         </div>
 
         <div class="listen__body">
@@ -1034,7 +1027,7 @@
               </button>
             </div>
             <div class="music__embed"><div id="spotifyEmbed"></div><p class="music__loading">Memuat Spotify…</p></div>
-            <p class="music__note">Belum login Spotify di browser ini? Tiap lagu hanya diputar 30 detik. <a href="https://open.spotify.com/playlist/3RTYzxeTg9Nn7V6vf6TW0M" target="_blank" rel="noopener">Buka di Spotify ↗</a></p>
+            <p class="music__note"><a href="https://open.spotify.com/playlist/3RTYzxeTg9Nn7V6vf6TW0M" target="_blank" rel="noopener">Buka di Spotify ↗</a></p>
           </div>
         </div>
       </div>
@@ -1156,7 +1149,6 @@
               <span class="folder__back"></span><span class="folder__paper"></span><span class="folder__paper folder__paper--2"></span>
               <span class="folder__front"><b>Skill &amp; Bukti</b><small>8 kemampuan · 6 proyek</small></span>
             </div>
-            <p class="folder__hint">Arahkan ke map · seret atau klik catatan</p>
           </div>
           <div class="proof reveal" id="proof" role="region" aria-roledescription="carousel" aria-label="Kemampuan dan proyek yang membuktikannya">
             <div class="proof__top">
@@ -1448,11 +1440,8 @@
       </div>
     </div>
     <div class="lb__view" id="lbView"><div class="lb__content" id="lbContent"></div></div>
-    <p class="lb__hint">Scroll atau cubit untuk zoom · seret untuk menggeser · klik dua kali untuk memperbesar</p>
   </div>
 
-  <!-- label yang mengikuti kursor di atas kartu proyek -->
-  <div class="cursor-pill" id="cursorPill" aria-hidden="true">Lihat detail <span>↗</span></div>
 
   <a href="#home" class="to-top" id="toTop" aria-label="Kembali ke atas">↑</a>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1463,7 +1452,7 @@
       var sudah = false;
       function muat() {
         if (sudah) return; sudah = true;
-        var s = document.createElement('script'); s.src = 'script.js?v=20261230e'; document.body.appendChild(s);
+        var s = document.createElement('script'); s.src = 'script.js?v=20261230f'; document.body.appendChild(s);
       }
       (function tunggu() { window.introAt ? requestAnimationFrame(function () { requestAnimationFrame(muat); }) : setTimeout(tunggu, 16); })();
       setTimeout(muat, 1000);
