@@ -168,7 +168,7 @@ main { position: relative; z-index: 1; overflow-x: clip; }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* ---------- Preloader: "Portofolio" disusun huruf per huruf, dikelilingi tombol keyboard berlogo ----------
+/* ---------- Preloader: "Portfolio" disusun huruf per huruf, dikelilingi tombol keyboard berlogo ----------
    Animasi masuk menunggu kelas .go (font sudah siap). Kelas .done = keluar: script.js memperbesar kata sampai
    kamera "masuk" lewat lubang huruf o. */
 .preloader {
@@ -186,6 +186,7 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 .pre__word { margin-top: .06em; font-size: clamp(3.4rem, 17vw, 9.4rem); line-height: 1.15; white-space: nowrap; color: var(--text); }
 .pre__l { display: inline-block; font-weight: 800; letter-spacing: -.03em; opacity: 0; }
 .pre__l:nth-child(4) { margin-left: .025em; }
+.pre__l:nth-child(5) { margin-left: .045em; }
 .pre__l--i { font-family: 'Instrument Serif', 'Times New Roman', serif; font-style: italic; font-weight: 400; font-size: 1.14em; letter-spacing: -.01em; color: var(--accent); text-shadow: 0 0 .3em rgba(var(--a-rgb), .4); }
 .pre__bar { position: absolute; left: 50%; bottom: clamp(36px, 7vh, 64px); translate: -50% 0; width: min(220px, 46vw); height: 3px; border-radius: 3px; overflow: hidden; background: rgba(var(--a3-rgb), .16); }
 .pre__bar span { display: block; height: 100%; border-radius: inherit; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
@@ -212,12 +213,12 @@ main { position: relative; z-index: 1; overflow-x: clip; }
 .cap__key svg { width: 54%; height: 54%; fill: currentColor; }
 .preloader.go .cap__in { animation: preCap .7s cubic-bezier(.2, 1.35, .35, 1) calc(var(--n) * 85ms) both; }
 @keyframes preCap { from { opacity: 0; transform: translateY(46px) rotate(-14deg) scale(.5); } 50% { opacity: 1; } to { opacity: 1; transform: none; } }
-.cap--js { --l: 12%; --t: 17%; --rot: -9deg; --z: 16; --n: 0; --a: 0; --b: 6; --c0: #fbe84a; --c1: #f0d616; --c2: #a58d00; --cg: #1c1800; }
-.cap--react { --l: 88%; --t: 20%; --rot: 8deg; --z: 11; --n: 1; --a: 2; --b: 7; --c0: #2f444d; --c1: #1d2c33; --c2: #0c1418; --cg: #61dafb; }
-.cap--laravel { --l: 16%; --t: 80%; --rot: 10deg; --z: 13; --n: 2; --a: 3; --b: 9; --c0: #ff6152; --c1: #f03a2b; --c2: #9c1a10; --cg: #fff; }
-.cap--php { --l: 85%; --t: 78%; --rot: -9deg; --z: 17; --n: 3; --a: 1; --b: 8; --c0: #9398d6; --c1: #757bbd; --c2: #44488a; --cg: #fff; }
-.cap--node { --l: 34%; --t: 89%; --rot: -6deg; --z: 9; --n: 4; --a: 5; --b: 9; --c0: #63b05b; --c1: #44893e; --c2: #24541f; --cg: #fff; }
-.cap--mysql { --l: 65%; --t: 11%; --rot: 6deg; --z: 9; --n: 5; --a: 4; --b: 8; --c0: #2a95c2; --c1: #0f7099; --c2: #06415b; --cg: #fff; }
+.cap--js { --l: 12%; --t: 17%; --rot: -9deg; --z: 16; --n: 0; --a: 0; --b: 5; --c0: #fbe84a; --c1: #f0d616; --c2: #a58d00; --cg: #1c1800; }
+.cap--react { --l: 88%; --t: 20%; --rot: 8deg; --z: 11; --n: 1; --a: 2; --b: 6; --c0: #2f444d; --c1: #1d2c33; --c2: #0c1418; --cg: #61dafb; }
+.cap--laravel { --l: 16%; --t: 80%; --rot: 10deg; --z: 13; --n: 2; --a: 3; --b: 8; --c0: #ff6152; --c1: #f03a2b; --c2: #9c1a10; --cg: #fff; }
+.cap--php { --l: 85%; --t: 78%; --rot: -9deg; --z: 17; --n: 3; --a: 1; --b: 7; --c0: #9398d6; --c1: #757bbd; --c2: #44488a; --cg: #fff; }
+.cap--node { --l: 34%; --t: 89%; --rot: -6deg; --z: 9; --n: 4; --a: 5; --b: 8; --c0: #63b05b; --c1: #44893e; --c2: #24541f; --cg: #fff; }
+.cap--mysql { --l: 65%; --t: 11%; --rot: 6deg; --z: 9; --n: 5; --a: 4; --b: 7; --c0: #2a95c2; --c1: #0f7099; --c2: #06415b; --cg: #fff; }
 .cap--php svg { width: 64%; }
 .cap--react svg { width: 60%; height: 60%; }
 

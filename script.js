@@ -163,7 +163,7 @@ $$('.profile-reveal__img--base').forEach(img => {
   });
 })();
 
-/* ---------- Preloader: huruf "Portofolio" berdatangan, tiap huruf menekan satu tombol logo, garis progres ditahan di 90%
+/* ---------- Preloader: huruf "Portfolio" berdatangan, tiap huruf menekan satu tombol logo, garis progres ditahan di 90%
    sampai halaman selesai dimuat, lalu kamera masuk lewat lubang huruf "o" ke halaman utama ---------- */
 (function preloader() {
   const pre = $('#preloader'), bar = $('#preBar'), word = $('#preWord');
@@ -1402,7 +1402,7 @@ const smokeFx = (function () {
 })();
 
 /* ---------- Alur request: diagram arsitektur yang "hidup" ----------
-   Paket hijau = request, paket biru = response. Rute diambil dari proyek-proyek di portofolio ini.
+   Paket hijau = request, paket biru = response. Rute diambil dari proyek-proyek di portfolio ini.
    Layar lebar: susunan kiri→kanan; layar sempit: atas→bawah. */
 (function flow() {
   const box = $('#flow'), cap = $('#flowCap'), log = $('#flowLog');
@@ -2185,7 +2185,7 @@ function repoCard(r, user) {
     $('#tmListK').textContent = ws.length ? `Dipakai di ${ws.length} proyek` : 'Proyek yang memakainya';
     if (!ws.length) {
       const p = document.createElement('p'); p.className = 'tm__empty';
-      p.textContent = c.dataset.empty || 'Belum ada proyek di portofolio ini yang memakainya.';
+      p.textContent = c.dataset.empty || 'Belum ada proyek di portfolio ini yang memakainya.';
       list.replaceChildren(p);
     } else list.replaceChildren(...ws.map((w, i) => {
       const b = document.createElement('button'); b.type = 'button'; b.className = 'tm__item'; b.style.setProperty('--i', i);
