@@ -22,7 +22,15 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isTouch = matchMedia('(hover: none)').matches;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const onReady = fn => document.addEventListener('portfolio:ready', fn, { once: true });
-let lbOpen = null, lbZoomable = null;   // diisi oleh modul pratinjau gambar
+const make = (tag, cls, ...kids) => { const n = document.createElement(tag); if (cls) n.className = cls; n.append(...kids); return n; };
+async function copyText(val) {
+  try { await navigator.clipboard.writeText(val); }
+  catch {
+    const t = document.createElement('textarea'); t.value = val; (document.activeElement.closest('[role="dialog"]') || document.body).appendChild(t); t.select();
+    try { document.execCommand('copy'); } catch {} t.remove();
+  }
+}
+let lbOpen = null;   // diisi oleh modul pratinjau gambar
 
 /* ---------- Toast ---------- */
 const toastEl = $('#toast');
@@ -1947,61 +1955,220 @@ let openWork = () => {};
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   addEventListener('load', measure, { once: true });
 
-  // detail proyek di modal
-  let mcur = 0;
+  // detail proyek di modal: galeri geser, cerita proyek, dan daftar file dari GitHub
+  const box = $('#pmBox'), view = $('#pmView'), strip = $('#pmShots'), pips = $('#pmDots'), tabs = $$('.pm__tab', pm);
+  const slug = c => title(c).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  let mcur = 0, shot = 0, slides = [], shots = [], thumbs = [], swiped = false, repoList = [];
+
+  const load = i => {
+    const im = $('img[data-src]', slides[(i + slides.length) % slides.length]);
+    if (!im) return;
+    im.src = im.dataset.src; im.removeAttribute('data-src');
+    const ready = () => im.classList.add('is-ready');
+    if (im.complete) ready(); else im.addEventListener('load', ready, { once: true });
+  };
+  // live = ikut jari (tanpa transisi); selain itu bergeser halus ke tempatnya
+  const put = (el, pct, px, live) => { el.classList.toggle('is-live', live); el.style.transform = `translate3d(calc(${pct}% + ${px}px), 0, 0)`; };
+  function mark() {
+    const cap = shots[shot].dataset.cap;
+    $('#pmCount').textContent = `${pad(shot + 1)} / ${pad(slides.length)}`;
+    $('#pmLabelCap').textContent = $('#pmCap').textContent = cap;
+    thumbs.forEach((b, k) => { b.classList.toggle('is-on', k === shot); b.setAttribute('aria-pressed', String(k === shot)); });
+    [...pips.children].forEach((d, k) => d.classList.toggle('is-on', k === shot));
+    const t = thumbs[shot];
+    strip.scrollTo({ left: t.offsetLeft - (strip.clientWidth - t.offsetWidth) / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+  function showShot(i, dir, dragged) {
+    const n = slides.length, to = (i + n) % n;
+    if (n < 2 || to === shot) return;
+    const from = slides[shot], next = slides[to];
+    dir = dir || Math.sign(to - shot);
+    load(to);
+    if (!dragged) put(next, dir * 100, 0, true);
+    void next.offsetWidth;
+    put(from, -dir * 100, 0, false); put(next, 0, 0, false);
+    from.classList.remove('is-on'); next.classList.add('is-on');
+    shot = to; load(to + 1); load(to - 1);
+    mark();
+  }
+  $('#shotPrev').addEventListener('click', () => showShot(shot - 1, -1));
+  $('#shotNext').addEventListener('click', () => showShot(shot + 1, 1));
+
+  // geser gambar dengan jari
+  let drag = null;
+  view.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' || !e.isPrimary || slides.length < 2 || e.target.closest('button')) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dir: 0, on: false };
+  });
+  view.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, n = slides.length;
+    if (!drag.on) {
+      if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - drag.y)) return;
+      drag.on = true; view.setPointerCapture(drag.id);
+    }
+    const dir = dx < 0 ? 1 : -1, near = slides[(shot + dir + n) % n];
+    if (drag.near && drag.near !== near) put(drag.near, drag.dir * 100, 0, false);
+    Object.assign(drag, { dx, dir, near });
+    load(shot + dir);
+    put(slides[shot], 0, dx, true); put(near, dir * 100, dx, true);
+  });
+  const drop = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const { on, dx, dir, near } = drag;
+    drag = null;
+    if (!on) return;
+    swiped = true; setTimeout(() => { swiped = false; }, 350);
+    if (e.type === 'pointerup' && Math.abs(dx) > Math.min(70, view.clientWidth * .18)) showShot(shot + dir, dir, true);
+    else { put(slides[shot], 0, 0, false); put(near, dir * 100, 0, false); }
+  };
+  view.addEventListener('pointerup', drop);
+  view.addEventListener('pointercancel', drop);
+
+  // layar penuh: tombol di pojok, atau klik gambarnya
+  const full = () => {
+    const el = slides[shot], im = $('img', el), mock = $('.mock', el);
+    if (im && im.naturalWidth) { const i = new Image(); i.src = im.currentSrc || im.src; i.alt = im.alt; lbOpen(i, title(cards[mcur]), $('#pmFull')); }
+    else if (mock) lbOpen(mock.cloneNode(true), title(cards[mcur]), $('#pmFull'));
+  };
+  view.addEventListener('click', e => { if (!swiped && (!e.target.closest('button') || e.target.closest('#pmFull'))) full(); });
+
+  function tab(on) {
+    box.style.minHeight = on === tabs[1] ? `min(${box.offsetHeight}px, 100%)` : '';   // panel tidak mengecil saat pindah tab
+    tabs.forEach(b => {
+      b.setAttribute('aria-selected', String(b === on)); b.tabIndex = b === on ? 0 : -1;
+      $('#' + b.getAttribute('aria-controls')).hidden = b !== on;
+    });
+    if (on === tabs[1]) showFiles(cards[mcur]);
+  }
+  tabs.forEach(b => b.addEventListener('click', () => { tab(b); box.scrollTo({ top: 0 }); }));
+
+  // tab "Kode & file": bahasa dan isi folder utama repo, diambil dari GitHub saat tabnya dibuka
+  const repoData = new Map();
+  async function showFiles(c) {
+    const repo = c.dataset.repo, out = $('#pmCode'), say = (...kids) => out.replaceChildren(make('p', 'pm__note', ...kids));
+    if (!repoData.has(repo)) {
+      say('Mengambil daftar file dari GitHub…');
+      repoData.set(repo, Promise.all(['contents', 'languages'].map(async part => {
+        const r = await fetch(`https://api.github.com/repos/${repo}/${part}`);
+        if (!r.ok) throw new Error('GitHub ' + r.status);
+        return r.json();
+      })));
+    }
+    let data = null;
+    try { data = await repoData.get(repo); } catch { repoData.delete(repo); }
+    if (cards[mcur] !== c) return;
+    const link = (text, url, cls) => { const a = make('a', cls, text); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a; };
+    if (!data) { say('Daftar file belum bisa diambil dari GitHub. ', link('Buka repositorinya ↗', 'https://github.com/' + repo)); return; }
+
+    const langs = Object.entries(data[1]).sort((x, y) => y[1] - x[1]), total = langs.reduce((n, l) => n + l[1], 0);
+    const top = langs.slice(0, 4), rest = total - top.reduce((n, l) => n + l[1], 0);
+    if (rest > 0) top.push(['Lainnya', rest]);
+    const pct = v => { const n = v / total * 100; return n < 1 ? '<1%' : Math.round(n) + '%'; };
+    const bar = make('div', 'pm__langbar', ...top.map(([, v]) => { const i = make('i'); i.style.flexGrow = v; return i; }));
+    bar.setAttribute('aria-hidden', 'true');
+    const legend = make('ul', 'pm__langs', ...top.map(([k, v]) => make('li', '', k + ' ', make('b', '', pct(v)))));
+
+    const info = repoList.find(r => r.full_name.toLowerCase() === repo.toLowerCase());
+    const head = make('div', 'pm__repo', link(repo + ' ↗', 'https://github.com/' + repo));
+    if (info) head.append(make('span', '', 'Diperbarui ' + new Date(info.pushed_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })));
+
+    const files = data[0].filter(f => /^[\w.-]+$/.test(f.name) && f.name !== '__pycache__').sort((x, y) => (y.type === 'dir') - (x.type === 'dir') || x.name.localeCompare(y.name));
+    const size = b => b < 1024 ? b + ' B' : (b / 1024).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + ' KB';
+    const rows = make('ul', 'pm__files', ...files.map(f => {
+      const a = link('', f.html_url, f.type === 'dir' ? 'is-dir' : '');
+      a.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="${f.type === 'dir' ? 'M3 6.5h6l2 2.5h10v10.5H3z' : 'M6 3h8l4 4v14H6zM14 3v4h4'}"/></svg>`;
+      a.append(make('span', '', f.name), make('small', '', f.type === 'dir' ? 'Folder' : size(f.size)));
+      return make('li', '', a);
+    }));
+    out.replaceChildren(head, ...(total ? [bar, legend] : []), rows);
+  }
+
   function fill(i) {
     mcur = (i + cards.length) % cards.length;
-    const c = cards[mcur];
-    const media = $('.work__media', c).cloneNode(true);
-    media.classList.remove('work__media');
-    if (lbZoomable) lbZoomable(media, title(c));
-    $('#pmMedia').replaceChildren(media);
-    $('#pmKind').textContent = $('.work__kind', c).textContent;
-    $('#pmTitle').textContent = $('.work__title', c).textContent;
-    $('#pmDesc').textContent = $('.work__desc', c).textContent;
-    $('#pmChips').replaceChildren(...$$('.chips li', c).map(li => li.cloneNode(true)));
-    // galeri: thumbnail mengganti gambar utama, klik gambar utama tetap membuka zoom
-    const shots = $$('.work__shots li', c), strip = $('#pmShots'), cap = $('#pmShotCap');
-    strip.hidden = cap.hidden = !shots.length;
-    strip.replaceChildren(...shots.map((li, k) => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'pm__shot' + (k ? '' : ' is-on');
-      b.setAttribute('aria-label', `Gambar ${k + 1}: ${li.dataset.cap}`);
-      b.setAttribute('aria-pressed', String(!k));
-      const im = new Image(); im.src = li.dataset.src; im.alt = ''; im.loading = 'lazy'; b.append(im);
-      b.addEventListener('click', () => {
-        const main = $('.project__shot', media);
-        if (main) { main.src = li.dataset.src; main.alt = li.dataset.cap; }
-        cap.textContent = li.dataset.cap;
-        $$('.pm__shot', strip).forEach(x => { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', String(x === b)); });
-      });
-      return b;
-    }));
-    if (shots.length) {
-      cap.textContent = shots[0].dataset.cap;
-      // kotak gambar mengikuti rasio gambar aktif supaya screenshot tampil utuh, tidak terpotong
-      const main = $('.project__shot', media);
-      const fit = () => { if (main.naturalWidth) media.style.aspectRatio = `${main.naturalWidth} / ${main.naturalHeight}`; };
-      if (main) { main.loading = 'eager'; main.addEventListener('load', fit); fit(); }
+    const c = cards[mcur], story = $('.work__case', c), img = $('.project__shot', c), demo = $('[data-demo]', c);
+    const kind = $('.work__kind', c).textContent;
+    $('#pmKind').textContent = kind;
+    $('#pmTitle').textContent = title(c);
+    $('#pmTag').textContent = story ? story.dataset.tag : '';
+    $('#pmPage').textContent = `${pad(mcur + 1)} / ${pad(cards.length)}`;
+
+    shots = $$('.work__shots li', c); shot = 0; drag = null;
+    view.style.setProperty('--ar', img && img.getAttribute('width') ? (img.getAttribute('width') / img.getAttribute('height')).toFixed(3) : '1.6');
+    if (shots.length) slides = shots.map(li => {
+      const im = new Image(); im.alt = li.dataset.cap; im.decoding = 'async'; im.draggable = false; im.dataset.src = li.dataset.src;
+      return make('div', 'pm__slide', im);
+    });
+    else {
+      const m = $('.work__media', c).cloneNode(true); m.className = 'pm__slide';
+      slides = [m];
     }
+    slides[0].classList.add('is-on');
+    $('#pmSlides').replaceChildren(...slides);
+    thumbs = shots.map((li, k) => {
+      const im = new Image(), b = make('button', 'pm__shot', im, make('span', '', `${pad(k + 1)} · ${li.dataset.name}`));
+      im.alt = ''; im.decoding = 'async';
+      im.onerror = () => { im.onerror = null; im.src = li.dataset.src; };   // versi kecilnya belum ada: pakai gambar aslinya
+      im.src = li.dataset.src.replace('assets/projects/', 'assets/projects/kecil/');
+      b.type = 'button'; b.setAttribute('aria-label', `Gambar ${k + 1}: ${li.dataset.cap}`);
+      b.addEventListener('click', () => showShot(k));
+      return b;
+    });
+    strip.replaceChildren(...thumbs);
+    pips.replaceChildren(...shots.map(() => make('i')));
+    const many = shots.length > 1;
+    [strip, pips, $('#pmLabel'), $('#pmCap')].forEach(n => { n.hidden = !shots.length; });
+    [$('#shotPrev'), $('#shotNext')].forEach(n => { n.hidden = !many; });
+    if (shots.length) { load(0); if (many) load(1); mark(); strip.scrollLeft = 0; }
+
+    const part = (name, text) => make('div', '', make('p', 'pm__h', name), make('p', 'pm__p', text));
+    $('#pmStory').replaceChildren(...(story
+      ? [part('Tantangan', story.children[0].textContent), part('Solusi', story.children[1].textContent)]
+      : [part('Tentang proyek', $('.work__desc', c).textContent)]));
+    $('#pmType').textContent = kind.replace(/^\d+ · /, '');
+    $('#pmStatus').textContent = demo && demo.dataset.demo ? 'Online, bisa langsung dicoba' : /kolaborasi/i.test(kind) ? 'Proyek kolaborasi' : c.dataset.repo ? 'Kode terbuka di GitHub' : 'Live demo menyusul';
+    $('#pmTech').textContent = $$('.chips li', c).map(li => li.textContent).join(' · ');
     $('#pmLinks').replaceChildren(...$$('.work__links a', c).map(a => {
       const n = a.cloneNode(true);
-      n.classList.remove('btn--sm');
       if (n.hasAttribute('data-demo') && !n.dataset.demo) n.addEventListener('click', e => { e.preventDefault(); toast('Live demo segera hadir 🚀'); });
       return n;
     }));
-    $('#pmCrumb').textContent = `Studi kasus · ${pad(mcur + 1)} / ${pad(cards.length)}`;
-    const info = $('.pm__info', pm);
-    info.classList.remove('swap'); void info.offsetWidth; info.classList.add('swap');
+    $('#pmAsk').href = waLink(`Halo Ael, saya tertarik dibuatkan proyek seperti ${title(c)}.`);
+
+    tabs[1].hidden = !c.dataset.repo;
+    tab(tabs[0]);
+    box.scrollTop = 0;
+    box.classList.remove('swap'); void box.offsetWidth; box.classList.add('swap');
   }
   openWork = (i, opener) => { fill(i); modal.show(pm, opener); };
   $('#pmPrev').addEventListener('click', () => fill(mcur - 1));
   $('#pmNext').addEventListener('click', () => fill(mcur + 1));
-  pm.addEventListener('keydown', e => {
-    if (e.target.closest('input, textarea')) return;
-    if (e.key === 'ArrowLeft') fill(mcur - 1);
-    if (e.key === 'ArrowRight') fill(mcur + 1);
+  document.addEventListener('keydown', e => {
+    const dir = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!dir || modal.open !== pm || !$('#lb').hidden) return;
+    if (e.target.closest('[role="tablist"]')) { const t = tabs.find(b => b.getAttribute('aria-selected') !== 'true' && !b.hidden); if (t) { tab(t); t.focus(); } }
+    else if (!$('#pmCase').hidden) showShot(shot + dir, dir);
   });
+
+  // bagikan: link yang langsung membuka detail proyek ini
+  $('#pmShare').addEventListener('click', async () => {
+    const c = cards[mcur], url = `${location.href.split('#')[0]}#project-${slug(c)}`;
+    if (isTouch && navigator.share) {
+      try { await navigator.share({ title: `${title(c)} · Portfolio Ael`, url }); return; } catch (e) { if (e.name === 'AbortError') return; }
+    }
+    await copyText(url);
+    toast('Link proyek disalin.');
+  });
+  const fromLink = () => {
+    const m = location.hash.match(/^#project-(.+)$/), c = m && cards.find(x => slug(x) === m[1]);
+    if (!c) return !m;
+    if (list.includes(c)) go(list.indexOf(c));
+    stage.scrollIntoView({ block: 'center', behavior: 'instant' });
+    openWork(cards.indexOf(c), c);
+    return true;
+  };
+  onReady(() => { if (!fromLink()) document.addEventListener('works:change', fromLink, { once: true }); });
+  addEventListener('hashchange', fromLink);
   $$('[data-open-work]').forEach(b => {
     const c = cards[+b.dataset.openWork];
     b.addEventListener('click', () => { const i = cards.indexOf(c); if (i >= 0) openWork(i, b); else toast('Proyek ini sudah tidak ada di GitHub saya.'); });
@@ -2010,6 +2177,7 @@ let openWork = () => {};
   // daftar proyek mengikuti GitHub; kalau GitHub tidak bisa dihubungi, kartu di index.html tetap tampil
   githubRepos(CONFIG.github).then(repos => {
     if (!repos) return;
+    repoList = repos;
     const left = new Map(repos.map(r => [r.full_name.toLowerCase(), r])), shown = list[cur];
     cards.slice().forEach(c => {
       const key = (c.dataset.repo || '').toLowerCase(), r = left.get(key);
@@ -2077,7 +2245,7 @@ function setDemo(card, url) {
 
 // kartu otomatis untuk repo yang belum punya kartu di index.html
 function repoCard(r, user) {
-  const el = (tag, cls, ...kids) => { const n = document.createElement(tag); if (cls) n.className = cls; n.append(...kids); return n; };
+  const el = make;
   const tags = r.topics.map(t => t.toLowerCase()), has = (...k) => k.some(t => tags.includes(t));
   const cat = has('game', 'roblox') || /^luau?$/i.test(r.language) ? 'game'
     : has('ai', 'machine-learning', 'computer-vision') || /^(python|jupyter notebook)$/i.test(r.language) ? 'ai'
@@ -2624,18 +2792,6 @@ function repoCard(r, user) {
   function close() { lb.hidden = true; document.body.classList.remove('lb-open'); box.replaceChildren(); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
 
   lbOpen = open;
-  // gambar proyek di detail proyek: tombol perbesar + klik untuk zoom
-  lbZoomable = (m, name) => {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'project__zoom'; b.setAttribute('aria-label', `Perbesar gambar ${name}`);
-    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></svg>';
-    m.append(b);
-    m.addEventListener('click', () => {
-      const img = $('.project__shot', m), mock = $('.mock', m);
-      if (img && img.complete && img.naturalWidth) { const i = new Image(); i.src = img.currentSrc || img.src; i.alt = img.alt; open(i, name, b); }
-      else if (mock) open(mock.cloneNode(true), name, b);
-    });
-  };
-
   // gambar sertifikat (kalau sudah diisi <img class="ccard__img">): tombol perbesar di pojok kartu
   $$('.ccard__img').forEach(img => {
     const card = img.closest('.ccard'), title = ($('h3', card) || {}).textContent || 'Sertifikat';
@@ -2702,11 +2858,7 @@ $('[data-contact="phone"]').textContent = CONFIG.phoneLabel;
 const copyVals = { email: CONFIG.email, phone: '+' + CONFIG.whatsapp, location: CONFIG.location };
 $$('.copy').forEach(btn => btn.addEventListener('click', async () => {
   const val = copyVals[btn.dataset.copy];
-  try { await navigator.clipboard.writeText(val); }
-  catch {
-    const t = document.createElement('textarea'); t.value = val; document.body.appendChild(t); t.select();
-    try { document.execCommand('copy'); } catch {} t.remove();
-  }
+  await copyText(val);
   btn.classList.add('copied'); btn.textContent = 'Tersalin ✓';
   toast(`Disalin: ${val}`);
   setTimeout(() => { btn.classList.remove('copied'); btn.textContent = 'Salin'; }, 1800);
